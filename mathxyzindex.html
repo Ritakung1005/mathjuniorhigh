@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>天平魔法師：方程式冒險</title>
+<meta name="claude:search" content="給國中一年級學生的數學闖關遊戲，循序漸進學一元一次方程式：文字列式選擇題、代入檢驗、等量公理活用、用天平解方程式、移項法。答對賺金幣、孵化並打扮寵物，有每日任務與連續天數。類似解謎闖關與養成遊戲。">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f3f0fa;--sf:#fff;--tx:#241f3a;--mu:#6b6585;--ac:#6c4bd8;--ac2:#ffb703;--ok:#1f9d6b;--bad:#d64550;--ln:#d9d2ee;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17132b;--sf:#241f3f;--tx:#f1eefc;--mu:#a9a2c8;--ac:#9b83ff;--ac2:#ffc933;--ok:#3ecf94;--bad:#ff7a85;--ln:#3a3360;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17132b;--sf:#241f3f;--tx:#f1eefc;--mu:#a9a2c8;--ac:#9b83ff;--ac2:#ffc933;--ok:#3ecf94;--bad:#ff7a85;--ln:#3a3360;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.6}
+main{max-width:560px;margin:0 auto;padding:14px 14px 40px}
+.top{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.chip{background:var(--sf);border:1px solid var(--ln);border-radius:20px;padding:4px 12px;font-weight:700;font-size:14px}
+nav{display:flex;gap:6px;margin:12px 0}
+nav button{flex:1;padding:8px;border-radius:12px;border:1px solid var(--ln);background:var(--sf);color:var(--tx);font:inherit;font-weight:700;cursor:pointer}
+nav button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:18px;padding:16px;margin-bottom:12px}
+h1{font-size:20px;margin:0}h2{font-size:17px;margin:0 0 6px}
+.mu{color:var(--mu);font-size:14px}
+.bar{height:10px;border-radius:6px;background:var(--ln);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--ac2);width:0;transition:width .4s}
+.scale{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:end;margin:14px 0 6px}
+.pan{border:2px solid var(--ac);border-radius:14px;padding:16px 6px;text-align:center;font-size:clamp(22px,7vw,32px);font-weight:800;min-height:72px;display:flex;align-items:center;justify-content:center}
+.eq{font-size:30px;font-weight:800;padding-bottom:18px}
+.beam{height:6px;border-radius:3px;background:var(--ac);margin:0 8%}
+.log{min-height:24px;font-size:14px;color:var(--mu);margin:8px 0}
+.seg{display:flex;gap:6px;margin:8px 0}
+.seg button{flex:1;padding:10px 4px;border-radius:12px;border:1.5px solid var(--ln);background:var(--bg);color:var(--tx);font:inherit;font-size:18px;font-weight:800;cursor:pointer}
+.seg button.on{border-color:var(--ac);background:var(--ac);color:#fff}
+.seg.sm button{font-size:15px;padding:8px 4px}
+.num{display:flex;align-items:center;justify-content:center;gap:14px;margin:8px 0}
+.num button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ac);background:var(--sf);color:var(--ac);font-size:22px;font-weight:800;cursor:pointer}
+.num b{font-size:30px;min-width:48px;text-align:center}
+.go{width:100%;padding:14px;border-radius:14px;border:0;background:var(--ac2);color:#2b2100;font:inherit;font-size:18px;font-weight:800;cursor:pointer}
+.row{display:flex;gap:8px;margin-top:8px}
+.row button,.btn{flex:1;padding:10px;border-radius:12px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);font:inherit;font-weight:700;cursor:pointer}
+button:focus-visible{outline:3px solid var(--ac2);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.win{text-align:center}.win .big{font-size:44px}
+.pet{font-size:84px;text-align:center;line-height:1.1}
+.worn{text-align:center;font-size:28px;min-height:34px}
+.shop{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.shop button{padding:12px;border-radius:14px;border:1.5px solid var(--ln);background:var(--bg);color:var(--tx);font:inherit;cursor:pointer}
+.shop button.worn1{border-color:var(--ok)}
+.shop span{display:block;font-size:30px}
+.note{border-left:4px solid var(--ac2);padding:2px 12px;margin:10px 0}
+.hide{display:none}
+
+.unit{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:12px;border-radius:14px;border:1.5px solid var(--ln);background:var(--bg);color:var(--tx);font:inherit;cursor:pointer;margin-bottom:8px}
+.unit:disabled{opacity:.5}.unit .ic{font-size:28px}.unit .bar{margin:4px 0 0}
+.opt{display:block;width:100%;text-align:left;padding:12px;border-radius:12px;border:1.5px solid var(--ln);background:var(--bg);color:var(--tx);font:inherit;font-size:17px;font-weight:700;margin:8px 0;cursor:pointer}
+.opt.bad{border-color:var(--bad);background:transparent;color:var(--bad)}.opt.good{border-color:var(--ok);color:var(--ok)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;min-height:56px}
+.tm{padding:10px 14px;border-radius:12px;border:2px solid var(--ac);background:var(--sf);color:var(--tx);font:inherit;font-size:22px;font-weight:800;cursor:pointer}
+.fb{margin-top:8px;font-size:15px}
+input.ans{width:100%;padding:12px;font-size:22px;border-radius:12px;border:2px solid var(--ac);background:var(--bg);color:var(--tx);text-align:center;margin:8px 0}
+.bk{background:none;border:0;color:var(--ac);font:inherit;font-weight:700;cursor:pointer;padding:0 0 6px}
+.pb{background:var(--bg);border:1px dashed var(--ln);border-radius:14px;padding:6px 12px;margin:4px 0 10px;font-size:15px}.stage{position:relative;width:230px;height:250px;margin:0 auto;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;outline-offset:4px}
+.stage .body{position:absolute;inset:0;transform-origin:50% 90%;animation:bob 3s ease-in-out infinite}
+.stage.hop .body{animation:hop .6s}
+.stage .pet{position:absolute;left:0;right:0;top:40px;font-size:96px;line-height:1;text-align:center}
+.acc{position:absolute;left:50%;line-height:1;pointer-events:none}
+#aTop{top:10px;margin-left:-22px;font-size:44px}#aFace{top:68px;margin-left:-20px;font-size:40px}#aEar{top:30px;margin-left:16px;font-size:30px}#aNeck{top:116px;margin-left:-20px;font-size:38px}#aSide{top:122px;margin-left:50px;font-size:38px;animation:roll 2.4s ease-in-out infinite alternate}
+.say{text-align:center;min-height:28px;font-weight:700;margin-top:4px}
+.h{position:absolute;bottom:55%;font-size:22px;animation:fl 1.3s ease-out forwards}
+.hop2{animation:wig .5s}
+@keyframes bob{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-4px) scale(1.02,.98)}}
+@keyframes hop{0%{transform:translateY(0)}30%{transform:translateY(-42px) rotate(-8deg)}60%{transform:translateY(0) rotate(6deg)}80%{transform:translateY(-10px)}100%{transform:none}}
+@keyframes roll{from{transform:translateX(0) rotate(0)}to{transform:translateX(12px) rotate(200deg)}}
+@keyframes fl{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-80px)}}
+@keyframes wig{0%,100%{transform:none}30%{transform:translateY(-6px) rotate(-1.5deg)}60%{transform:rotate(1.5deg)}}
+@media (prefers-reduced-motion:reduce){.stage .body,.acc,.hop2,.h{animation:none!important}}
+.stage svg{width:100%;height:100%;overflow:visible}.shop svg{width:100%;height:auto;overflow:visible}
+.stage.hop svg{animation:hop .6s}
+.bob{transform-origin:100px 218px;animation:bob 3s ease-in-out infinite}
+.tail{transform-origin:138px 172px;animation:tail 2.8s ease-in-out infinite alternate}
+.blink{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}
+.bell{transform-origin:100px 139px;animation:swing 1.8s ease-in-out infinite alternate}
+.pulse{animation:pulse 2.4s ease-in-out infinite alternate}
+.yarn{transform-origin:146px 204px;animation:yarn 7s infinite}
+.play{transform-origin:120px 192px;animation:pawp 7s infinite}
+.wob{transform-origin:100px 208px;animation:wob 2s ease-in-out infinite}
+@keyframes tail{from{transform:rotate(-7deg)}to{transform:rotate(9deg)}}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@keyframes swing{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+@keyframes pulse{from{opacity:.15}to{opacity:.4}}
+@keyframes yarn{0%,84%{transform:none}88%{transform:translate(-4px,-6px) rotate(-30deg)}93%{transform:translate(8px,2px) rotate(60deg)}97%,100%{transform:none}}
+@keyframes pawp{0%,82%{transform:none}87%{transform:translate(14px,6px) rotate(-18deg)}91%{transform:translate(6px,2px)}95%,100%{transform:none}}
+@keyframes wob{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@media (prefers-reduced-motion:reduce){.bob,.tail,.blink,.bell,.pulse,.yarn,.play,.wob,.stage.hop svg{animation:none!important}}
+#qt{white-space:pre-line}</style>
+</head>
+<body>
+<main>
+<div class="top"><h1>⚖️ 天平魔法師</h1><span class="chip" id="coins">🪙 0</span><span class="chip" id="streak">🔥 0 天</span></div>
+<nav id="nav"><button class="on" data-t="adv">冒險</button><button data-t="pet">寵物</button><button data-t="how">魔法書</button></nav>
+
+<section id="adv">
+<div class="card"><div class="mu" id="goalTxt"></div><div class="bar"><i id="goalBar"></i></div></div>
+<div id="map" class="card"><h2>🗺️ 第一階段・認識整個單元</h2><div class="mu" style="margin-bottom:10px">先走完第 1～8 關，認識一元一次方程式的所有題型。每關答對夠多題就能解鎖下一關。</div><div id="units"></div></div>
+<div id="map2" class="card"><h2>📆 第二階段・每日鞏固</h2><div class="mu" id="m2t" style="margin-bottom:10px"></div><div id="units2"></div></div>
+<div id="sess" class="card hide">
+<button class="bk" id="back">← 回地圖</button>
+<h2 id="ut"></h2><div class="pb" id="pb"></div>
+<div id="pMcq"><div id="qt" style="font-size:18px;font-weight:700"></div><div id="opts"></div><div id="ans2" class="hide"><div class="note" id="n2"></div><input class="ans" id="i2" type="number" step="any" placeholder="x = ?"><button class="go" id="c2">確認答案</button></div></div>
+<div id="pBal" class="hide">
+<div class="scale"><div class="pan" id="L"></div><div class="eq">=</div><div class="pan" id="R"></div></div><div class="beam"></div>
+<div id="ctl">
+<div class="seg" id="ops"><button data-o="add" class="on">＋</button><button data-o="sub">－</button><button data-o="mul">×</button><button data-o="div">÷</button></div>
+<div class="seg sm" id="tg"><button data-g="num" class="on">一個數字</button><button data-g="x">幾個 x</button></div>
+<div class="num"><button id="mn" aria-label="減少">−</button><b id="nv">1</b><button id="pl" aria-label="增加">＋</button></div>
+<button class="go" id="go"></button>
+<div class="row"><button id="undo">↩︎ 上一步</button><button id="hint">💡 提示（5 🪙）</button><button id="redo">🔄 重來</button></div>
+</div></div>
+<div id="pMove" class="hide">
+<div class="mu">點一下要「移項」的項，它會跨過 = 並且變號。目標：x 的項都在左邊，數字都在右邊。</div>
+<div class="scale"><div class="chips" id="mL"></div><div class="eq">=</div><div class="chips" id="mR"></div></div><div class="beam"></div>
+<div id="mAns" class="hide"><div class="note" id="mMerge"></div><input class="ans" id="inp" type="number" placeholder="x = ?"><button class="go" id="chk">確認答案</button></div>
+</div>
+<div class="fb" id="fb"></div>
+<div id="nxw" class="hide"><button class="go" id="nx" style="margin-top:10px">繼續練習下一題 ▶</button><button class="go" id="nxu" style="margin-top:10px;background:var(--ok);color:#fff;display:none">🔓 進入下一關 ▶</button></div>
+</div>
+</section>
+
+<section id="pet" class="hide">
+<div class="card"><div class="stage" id="stg" role="button" aria-label="摸摸貓咪" tabindex="0"><div id="catbox" style="width:100%;height:100%"></div><div id="hearts" style="position:absolute;inset:0;pointer-events:none"></div></div><div class="say" id="say">點點我，摸摸我～</div>
+<div class="mu" style="text-align:center" id="petT"></div><div class="bar"><i id="petBar"></i></div></div>
+<div class="card" id="spc"><h2>🥚 領養一隻小貓</h2><div class="mu">選一隻喜歡的貓咪陪你學數學，答題越多牠長得越快。</div><div class="shop" id="spb" style="margin-top:10px"></div></div><div class="card hide" id="care"><h2>🐟 照顧小貓</h2><input class="ans" id="pn" maxlength="8" placeholder="幫牠取個名字" style="margin:0 0 8px;font-size:18px"><div class="mu" id="cT"></div><button class="go" id="feed" style="margin-top:8px">餵小魚乾 🐟</button><div class="mu" style="margin-top:14px">🎨 造型衣櫥：累積打卡天數，就會解鎖新樣貌</div><div class="shop" id="skins" style="margin-top:8px"></div></div>
+<div class="card"><h2>🛍️ 商店</h2><div class="mu">用解題賺到的金幣買裝飾，點一下可以穿上或脫下。</div><div class="shop" id="shop" style="margin-top:10px"></div></div>
+</section>
+
+<section id="how" class="hide">
+<div class="card"><h2>📖 魔法書</h2>
+<p><b>① 列式：</b>先圈出「未知數」和「關鍵字」。比…小 → 減；打八折 → ×0.8；多少倍 → 乘。</p>
+<p><b>② 代入：</b>把數字放進 x 的位置，左右算出來一樣，就是解。</p>
+<p><b>③ 等量公理：</b>天平兩邊同時加、減、乘、除（不能除以 0）同一個數，仍然平衡。</p>
+<p><b>④ 解方程式：</b>用等量公理，一步步讓 x 單獨留下。</p>
+<p><b>⑤ 移項：</b>把一項從 = 的一邊搬到另一邊，記得<b>變號</b>。其實就是兩邊同時加或減的省略寫法。</p>
+<p><b>⑥ 分數：</b>兩邊同乘所有分母的最小公倍數，每一項都要乘，分數就變整數。</p>
+<p><b>⑦ 特殊型態：</b>括號要用分配律（負號會讓裡面每一項變號）；小數可以同乘 10、100 變整數；如果整理後變成「0 = 非 0 的數」就無解，變成「0 = 0」就有無限多解。</p>
+<p><b>⑧ 應用題：</b>先設未知數 x，再找題目裡「兩個東西相等」的地方列成方程式；解完要檢查答案合不合理（年齡、價錢通常是正數）。</p>
+<p><b>🏆 第二階段：</b>每天一個主題、6 題，題型模仿段考與會考。做完就算打卡，打卡後才能餵貓咪，累積天數還會解鎖新樣貌。</p>
+<div class="note">解完一定「代回去檢查」，左右相等才算過關。</div></div>
+</section>
+</main>
+<script>
+var $=function(i){return document.getElementById(i)};
+var ITEMS=[["🔔","小鈴鐺",8],["🧶","毛線球",12],["🎩","魔法帽",10],["🕶️","酷墨鏡",15],["🎀","蝴蝶結",20],["🧣","圍巾",25],["👑","皇冠",40],["🌟","星星光環",60]];
+var STAGES=[[0,"🥚","還是一顆蛋"],[5,"🐣","變成小奶貓了！"],[15,"🐥","長成活潑的小貓"],[30,"🦊","成為優雅的大貓咪"],[60,"🐲","貓貓之王！"]];
+var UN=[["✏️","文字列式"],["🔍","代入檢驗"],["⚖️","等量公理活用"],["🧙","用等量公理解方程式"],["🚀","移項法"],["➗","分數型方程式"],["🧩","特殊型態方程式"],["📚","生活應用題"],["🏋️","暖身：正負數、分數、小數"]],GU=[6,6,6,5,5,6,6,5,10];
+var D={coins:0,solved:0,streak:0,last:"",day:"",today:0,own:[],worn:[],u:[0,0,0,0,0],s2:[],ck:[],pet:{sp:-1,name:'咪咪',fed:0,fd:'',love:0}};
+try{var raw=localStorage.getItem("balmage");if(raw)D=Object.assign(D,JSON.parse(raw))}catch(e){}
+if(!D.u)D.u=[];while(D.u.length<9)D.u.push(0);if(!D.s2)D.s2=[];if(!D.ck)D.ck=[];if(D.pet.skin===undefined)D.pet.skin=-1;
+function save(){try{localStorage.setItem("balmage",JSON.stringify(D))}catch(e){}}
+function today(){return new Date().toLocaleDateString("sv")}
+if(D.day!==today()){D.day=today();D.today=0;save()}
+var GOAL=5,cu=0,st,orig,hist,steps,par,done,op="add",tg="num",n=1,tries=0,cur,mv;
+function R(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function nz(a,b){var v=0;while(!v)v=R(a,b);return v}
+function s(v){return v<0?"−"+(-v):""+v}
+function sh(a){return a.sort(function(){return Math.random()-.5})}
+function t(a,b,v){v=v||"x";var r="";if(a)r=a==1?v:a==-1?"−"+v:s(a)+v;
+if(b)r+=r?(b>0?" + "+b:" − "+(-b)):s(b);return r||"0"}
+function gen(l){var x,a,b=0,c=0,d;
+if(l==1){x=R(1,9);b=R(1,12);a=1;d=x+b}
+else if(l==2){x=R(2,9);a=R(2,9);d=a*x}
+else if(l==3){x=nz(-6,9);a=R(2,9);b=nz(-12,12);d=a*x+b}
+else{x=nz(l==4?-5:-9,l==4?9:12);c=R(1,l==4?4:6);a=c+R(1,l==4?5:7);b=nz(-10,l==4?10:15);d=b+(a-c)*x}
+return{a:a,b:b,c:c,d:d,x:x}}
+function eqs(e){return t(e.a,e.b)+" = "+t(e.c,e.d)}
+function isWin(z){return z.a==1&&z.b==0&&z.c==0}
+function nextHint(z){
+if(z.c!==0)return{o:"sub",g:"x",n:z.c};
+if(z.b!==0)return z.b>0?{o:"sub",g:"num",n:z.b}:{o:"add",g:"num",n:-z.b};
+return{o:"div",g:"num",n:z.a}}
+function apply(z,o,g,k){var r=Object.assign({},z),m=o=="sub"?-1:1;
+if(o=="add"||o=="sub"){if(g=="x"){r.a+=m*k;r.c+=m*k}else{r.b+=m*k;r.d+=m*k}}
+else if(o=="mul"){r.a*=k;r.b*=k;r.c*=k;r.d*=k}
+else{if(r.a%k||r.b%k||r.c%k||r.d%k)return null;r.a/=k;r.b/=k;r.c/=k;r.d/=k}
+return r}
+function calcPar(z){var c=0;while(!isWin(z)&&c<12){var h=nextHint(z);z=apply(z,h.o,h.g,h.n);c++}return c}
+function say(o,g,k){var u=g=="x"?"x":"";return o=="add"?"兩邊同時 ＋ "+k+u:o=="sub"?"兩邊同時 － "+k+u:o=="mul"?"兩邊同時 × "+k:"兩邊同時 ÷ "+k}
+/* ---- 地圖與獎勵 ---- */
+function open_(i){return i==0||i==8||D.u[i-1]>=GU[i-1]}
+function map(){var h="";UN.forEach(function(u,i){var ok=open_(i),p=Math.min(100,D.u[i]/GU[i]*100);
+h+='<button class="unit" data-i="'+i+'"'+(ok?"":" disabled")+'><span class="ic">'+(ok?u[0]:"🔒")+'</span><span style="flex:1"><b>'+(i==8?"加練":"第 "+(i+1)+" 關")+'・'+u[1]+'</b><div class="bar"><i style="width:'+p+'%"></i></div></span><span class="mu">'+(D.u[i]>=GU[i]?"✅":Math.min(D.u[i],GU[i])+"/"+GU[i])+'</span></button>'});
+$("units").innerHTML=h}
+$("units").onclick=function(e){var b=e.target.closest("button");if(b&&!b.disabled)go(+b.dataset.i)};
+$("back").onclick=function(){ST=null;$("sess").classList.add("hide");$("map").classList.remove("hide");$("map2").classList.remove("hide");top2()};
+function top2(){$("coins").textContent="🪙 "+D.coins;$("streak").textContent="🔥 "+D.streak+" 天";
+if(p1done()){$("goalTxt").textContent=chk()?"📅 今天已打卡 ✅　可以餵貓咪了（累計 "+D.ck.length+" 天）":"📅 今天還沒打卡：完成一個第二階段主題（6 題）";$("goalBar").style.width=chk()?"100%":"0%"}else{$("goalTxt").textContent="今日任務：完成 "+Math.min(D.today,GOAL)+" / "+GOAL+" 題"+(D.today>=GOAL?"（已達成 🎉）":"");
+$("goalBar").style.width=Math.min(100,D.today/GOAL*100)+"%"}map();map2();petUI()}
+function reward(coin){var was=D.u[cu]>=GU[cu];D.coins+=coin;D.solved++;D.today++;D.u[cu]++;var m="獲得 "+coin+" 🪙";
+if(!was&&D.u[cu]>=GU[cu])m+="　🎉 本關通關"+(cu<7?"，下一關解鎖！":cu==7?"，🎉 第一階段完成！可以繼續練習，或進入第二階段每日鞏固。":"，暖身達標！");
+if(D.today==GOAL){D.coins+=20;m+="　🎁 今日任務完成，再得 20 🪙！";
+if(D.last!==today()){var y=new Date();y.setDate(y.getDate()-1);D.streak=(D.last===y.toLocaleDateString("sv"))?D.streak+1:1;D.last=today()}}
+pbub(PL[R(0,PL.length-1)]);save();top2();return m}
+function show(p){["pMcq","pBal","pMove"].forEach(function(id){$(id).classList.toggle("hide",id!=p)});$("nxw").classList.add("hide");$("fb").innerHTML=""}
+function go(i){ST=null;cu=i;pbub("喵～我陪你一起解題！");$("map").classList.add("hide");$("map2").classList.add("hide");$("sess").classList.remove("hide");$("ut").textContent=(i==8?"加練":"第 "+(i+1)+" 關")+"・"+UN[i][1];next()}
+function next(){tries=0;if(ST){stq();return}[q1,q2,q3,q4,q5,q6,q7,q8,q9][cu]()}
+$("nx").onclick=function(){if(ST&&ST.done){$("back").onclick();return}if(ST&&ST.n>=6)finishS();else next()};
+function showNx(){$("nxw").classList.remove("hide");var a=$("nx"),b=$("nxu");if(ST){a.textContent=ST.n>=6?"🎉 完成今日挑戰":"下一題 ▶";b.style.display="none";return}a.textContent="繼續練習下一題 ▶";b.style.display=(cu<=7&&D.u[cu]>=GU[cu])?"block":"none";b.textContent=cu==7?"🚀 進入第二階段 ▶":"🔓 進入下一關 ▶"}
+$("nxu").onclick=function(){if(cu==7){$("back").onclick();return}go(cu+1)};
+function fin(msg,exp){$("fb").innerHTML="<b style='color:var(--ok)'>✅ 答對了！</b> "+exp+"<br>"+msg;showNx()}
+/* ---- 選擇題共用 ---- */
+function mcq(q,c,ws,exp,th){show("pMcq");$("ans2").classList.add("hide");var seen={},o=[c];seen[c]=1;ws.forEach(function(w){if(!seen[w]){seen[w]=1;o.push(w)}});
+var pt=function(z,d){return z.replace(/\d+/,function(m){return +m+d})},f=/^x = /.test(c)?["x = "+R(2,9),"x = "+(-R(1,9)),"x = 0"]:[pt(c,1),pt(c,-1),pt(c,2),pt(c,3)],k=0;while(o.length<4&&k<f.length){if(!seen[f[k]]){seen[f[k]]=1;o.push(f[k])}k++}
+o=sh(o).slice(0,4);if(o.indexOf(c)<0)o[0]=c;cur={c:c,exp:exp,th:th};
+$("qt").textContent=q;$("opts").innerHTML=o.map(function(x,i){return '<button class="opt" data-v="'+x.replace(/"/g,"&quot;")+'">'+x+'</button>'}).join("")}
+$("opts").onclick=function(e){var b=e.target.closest("button");if(!b||b.disabled||!$("nxw").classList.contains("hide"))return;
+if(b.dataset.v==cur.c){b.classList.add("good");[].forEach.call($("opts").children,function(x){x.disabled=true});if(cur.th){var th=cur.th,pv=cur.exp;mcq("整理後：「"+th.eq2+"」，x 是多少？","x = "+s(th.x),wsx(th.x),th.exp2);$("fb").innerHTML="<b style='color:var(--ok)'>✅ 選對了！</b> "+pv}else fin(rw(tries?1:3),cur.exp)}
+else{tries++;b.classList.add("bad");b.disabled=true;$("fb").textContent="❌ 還不對，再讀一次題目，想想每個字代表什麼運算。"}};
+/* ---- 第1關 列式 ---- */
+function q1a(){var v=["x","y","a"][R(0,2)],k=pk("q1a",5),m,b,c,d;
+if(k==0){m=[2,3,4,5][R(0,3)];b=R(2,9);c=nz(-9,9);
+mcq(s(c)+" 是比 "+v+" 的 1/"+m+" 倍小 "+b+" 的數，哪一個方程式正確？","(1/"+m+")"+v+" − "+b+" = "+s(c),["(1/"+m+")"+v+" + "+b+" = "+s(c),m+v+" − "+b+" = "+s(c),"(1/"+m+")("+v+" − "+b+") = "+s(c)],"「"+v+" 的 1/"+m+" 倍」是 (1/"+m+")"+v+"；「小 "+b+"」就是再減 "+b+"。")}
+else if(k==1){d=R(6,9);c=100*R(2,9);
+mcq("某商品原價為 "+v+" 元，打 "+d+" 折後售價是 "+c+" 元，哪一個方程式正確？","0."+d+v+" = "+c,[d+v+" = "+c,v+" − 0."+d+" = "+c,v+" ÷ 0."+d+" = "+c],"打 "+d+" 折就是原價的 "+d+"/10＝0."+d+" 倍，所以是 0."+d+v+"。")}
+else if(k==2){a=R(10,50);b=R(5,30);c=a*R(2,6)+b;
+mcq("每個便當 "+a+" 元，買 "+v+" 個再加 "+b+" 元運費，共付 "+c+" 元，哪一個方程式正確？",t(a,b,v)+" = "+c,[t(1,a,v).replace(v,v)+" × "+b+" = "+c,t(a,-b,v)+" = "+c,"("+a+" + "+b+")"+v+" = "+c],a+" 元買 "+v+" 個是 "+a+v+"，再加運費 "+b+"。")}
+else if(k==3){b=R(3,9);c=R(12,16);
+mcq("小明今年 "+v+" 歲，"+b+" 年後是 "+c+" 歲，哪一個方程式正確？",t(1,b,v)+" = "+c,[t(1,-b,v)+" = "+c,b+v+" = "+c,v+" + "+c+" = "+b],"「"+b+" 年後」年齡要加 "+b+"。")}
+else{m=R(2,6);b=R(1,9);c=m*R(2,8)+b;
+mcq("某數 "+v+" 的 "+m+" 倍再加 "+b+" 等於 "+c+"，哪一個方程式正確？",t(m,b,v)+" = "+c,[m+"("+v+" + "+b+") = "+c,t(m,-b,v)+" = "+c,m+" + "+b+v+" = "+c],"先「"+v+" 的 "+m+" 倍」是 "+m+v+"，再加 "+b+"。")}}
+/* ---- 第2關 代入 ---- */
+function q2a(){var e=gen(R(2,4)),x=e.x,L=e.a*x+e.b,Rr=e.c*x+e.d,o=[x+1,x-1,-x,x+2,x*2].filter(function(v){return v!=x}).map(function(v){return "x = "+v});
+mcq("下面哪一個 x 的值，能讓方程式 "+eqs(e)+" 左右相等？","x = "+x,o,"代入 x = "+x+"：左邊 = "+L+"，右邊 = "+Rr+"，相等 ✔️")}
+/* ---- 第3關 等量公理 ---- */
+function q3a(){var e=gen(R(1,3)),h,k,o,g,r,ws;
+if(Math.random()<.5){h=nextHint(e);var fl={add:"sub",sub:"add",div:"mul",mul:"div"};
+mcq("方程式 "+eqs(e)+"，想讓 x 單獨留在左邊，下一步要怎麼做？",say(h.o,h.g,h.n),[say(fl[h.o],h.g,h.n),say(h.o,h.g,h.n+1),say(h.o=="div"?"add":"div",h.g,h.n)],"要消掉的是 "+(h.o=="div"?"x 前面的 "+h.n:"多餘的 "+(h.o=="sub"?"＋":"－")+h.n)+"，所以做相反的運算，而且兩邊都要做。")}
+else{k=R(1,9);o=Math.random()<.5?"add":"sub";var m=o=="add"?1:-1,z=apply(e,o,"num",k);
+ws=[t(e.a,e.b+m*k)+" = "+e.d,t(e.a,e.b-m*k)+" = "+(e.d-m*k),t(e.a,e.b)+" = "+(e.d+m*k),t(e.a,e.b+m*k)+" = "+(e.d-m*k)];
+mcq("方程式 "+eqs(e)+"，兩邊同時 "+(o=="add"?"＋ ":"－ ")+k+" 之後，得到哪一個方程式？",eqs(z),ws.map(function(w){return w.replace(/^(.*)$/,"$1")}),"左邊和右邊都要 "+(o=="add"?"加 ":"減 ")+k+"：左邊 "+t(z.a,z.b)+"，右邊 "+z.d+"。")}}
+/* ---- 第4關 天平 ---- */
+function draw(){$("L").textContent=t(st.a,st.b);$("R").textContent=t(st.c,st.d);
+$("tg").style.display=(op=="add"||op=="sub")?"flex":"none";$("nv").textContent=n;$("go").textContent="✨ "+say(op,tg,n)}
+function bal(){show("pBal");var l=[1,2,3,3,4,4,5][Math.min(6,D.u[3])];orig=gen(l);st=Object.assign({},orig);hist=[];steps=0;par=calcPar(st);done=false;
+$("ctl").classList.remove("hide");$("fb").textContent="用等量公理，讓天平變成「x = 數字」。";draw()}
+function move_(o,g,k){if(done)return;var r=apply(st,o,g,k);
+if(!r){$("fb").textContent="⚠️ 這個數不能整除所有項，換個數字或先做別的魔法。";return}
+hist.push(st);st=r;steps++;$("fb").textContent="✅ 「"+say(o,g,k)+"」，天平仍然平衡。";draw();if(isWin(st))win()}
+function win(){done=true;var v=st.d,l=orig.a*v+orig.b,r=orig.c*v+orig.d,sr=steps<=par?3:steps<=par+2?2:1;
+$("ctl").classList.add("hide");$("fb").innerHTML="<b>"+"⭐".repeat(sr)+" x = "+v+"</b><br>代回去檢查：左邊 "+l+"，右邊 "+r+" ✔️<br>用了 "+steps+" 步（最短 "+par+" 步）。"+reward([0,2,3,5][sr]);showNx()}
+$("ops").onclick=function(e){var b=e.target.closest("button");if(!b)return;op=b.dataset.o;[].forEach.call($("ops").children,function(x){x.classList.toggle("on",x==b)});draw()};
+$("tg").onclick=function(e){var b=e.target.closest("button");if(!b)return;tg=b.dataset.g;[].forEach.call($("tg").children,function(x){x.classList.toggle("on",x==b)});draw()};
+$("mn").onclick=function(){n=Math.max(1,n-1);draw()};$("pl").onclick=function(){n=Math.min(30,n+1);draw()};
+$("go").onclick=function(){move_(op,tg,n)};
+$("undo").onclick=function(){if(done||!hist.length)return;st=hist.pop();steps--;$("fb").textContent="↩︎ 回到上一步。";draw()};
+$("redo").onclick=function(){if(done)return;st=Object.assign({},orig);hist=[];steps=0;$("fb").textContent="🔄 已重來。";draw()};
+$("hint").onclick=function(){if(done)return;if(D.coins<5){$("fb").textContent="金幣不夠買提示，先自己試試，錯了可以按「上一步」。";return}
+D.coins-=5;save();top2();var h=nextHint(st);$("fb").textContent="💡 試試「"+say(h.o,h.g,h.n)+"」"};
+/* ---- 第5關 移項 ---- */
+function tl(a){return a.map(function(m,i){return '<button class="tm" data-i="'+i+'">'+((m.v<0?"−":(i?"+":""))+(m.x?(Math.abs(m.v)==1?"":Math.abs(m.v))+"x":Math.abs(m.v)))+'</button>'}).join("")||"<b style='font-size:26px'>0</b>"}
+function move(){show("pMove");$("mAns").classList.add("hide");$("inp").value="";var e=gen(D.u[4]<2?3:D.u[4]<4?4:5);orig=e;
+function mk(a,b){var r=[];if(a)r.push({v:a,x:1});if(b)r.push({v:b,x:0});return r}
+mv={L:mk(e.a,e.b),R:mk(e.c,e.d)};done=false;mr()}
+function mr(){$("mL").innerHTML=tl(mv.L);$("mR").innerHTML=tl(mv.R);
+var ok=mv.L.every(function(m){return m.x})&&mv.R.every(function(m){return !m.x});
+if(ok){var A=0,B=0;mv.L.forEach(function(m){A+=m.v});mv.R.forEach(function(m){B+=m.v});mv.A=A;mv.B=B;
+$("mMerge").textContent="整理完成！合併同類項：左邊 "+t(A,0)+"，右邊 "+B+"。那麼 x 是多少？";$("mAns").classList.remove("hide")}}
+function tap(side,e){var i=+e.target.closest("button").dataset.i,m=mv[side].splice(i,1)[0],o=side=="L"?"R":"L",old=(m.v>0?"＋":"－")+Math.abs(m.v)+(m.x?"x":"");
+m.v=-m.v;mv[o].push(m);$("fb").textContent="「"+old+"」從"+(side=="L"?"左":"右")+"邊移到"+(o=="L"?"左":"右")+"邊，變號成「"+(m.v>0?"＋":"－")+Math.abs(m.v)+(m.x?"x":"")+"」。";mr()}
+$("mL").onclick=function(e){if(e.target.closest("button")&&!done)tap("L",e)};$("mR").onclick=function(e){if(e.target.closest("button")&&!done)tap("R",e)};
+$("chk").onclick=function(){if(done||$("inp").value==="")return;var v=Number($("inp").value);
+if(v==orig.x){done=true;$("mAns").classList.add("hide");fin(rw(tries?1:3),"x = "+mv.B+" ÷ "+mv.A+" = "+v+"。代回去：左邊 "+(orig.a*v+orig.b)+"，右邊 "+(orig.c*v+orig.d)+" ✔️")}
+else{tries++;$("fb").textContent="❌ 還不對，x = "+mv.B+" ÷ "+(mv.A<0?"("+mv.A+")":mv.A)+"，再算一次。"}};
+function q4L(l){var e=gen(l),z=Object.assign({},e),a=[],c=0,h,x=e.x,w;
+while(!isWin(z)&&c<12){h=nextHint(z);z=apply(z,h.o,h.g,h.n);a.push(say(h.o,h.g,h.n)+" → "+eqs(z));c++}
+w=[x+1,x-1,-x,x*2,x+2,x-2];if(e.a!=1&&e.c==0)w.unshift(e.d-e.b);
+mcq("用等量公理解方程式 "+eqs(e)+"，x 是多少？","x = "+s(x),w.filter(function(v){return v!=x}).map(function(v){return "x = "+s(v)}),"解題過程："+a.join("；")+"。代回檢查：左邊 "+(e.a*x+e.b)+"，右邊 "+(e.c*x+e.d)+" ✔️")}
+function wsx(x){return [x+1,x-1,-x,x+2,x*2,x-2].filter(function(v){return v!=x}).map(function(v){return "x = "+s(v)})}
+function q5a(){var e=gen(D.u[4]<2?3:D.u[4]<4?4:5),a=e.a,b=e.b,c=e.c,d=e.d,A=a-c,B=d-b,ok=t(A,0)+" = "+s(B);
+two("解方程式 "+eqs(e)+"。把含 x 的項移到左邊、數字移到右邊（移項要變號），得到哪一個式子？",ok,[t(a+c,0)+" = "+s(d+b),t(A,0)+" = "+s(d+b),t(a+c,0)+" = "+s(B),t(A,0)+" = "+s(b-d),t(A,0)+" = "+s(d)],(c?"右邊的 "+c+"x 移到左邊要變 −"+c+"x；":"")+"左邊的 "+s(b)+" 移到右邊要變 "+s(-b)+"。",ok,e.x,"合併後 "+ok+"，兩邊同除 "+A+"，得 x = "+e.x+"。代入：左邊 "+(a*e.x+b)+"，右邊 "+(c*e.x+d)+" ✔️")}
+/* ---- 第6、7關 ---- */
+function g_(a,b){return b?g_(b,a%b):a}
+function lcm(a,b){return a*b/g_(a,b)}
+function w_(a){return "兩邊同乘 "+a}
+function dv_(a){return "兩邊同除以 "+a}
+function two(q,c,ws,exp,eq2,x,exp2){mcq(q,c,ws,exp,{eq2:eq2,x:x,exp2:exp2})}
+$("c2").onclick=function(){if(!cur||!cur.th||$("i2").value==="")return;var v=Number($("i2").value);
+if(Math.abs(v-cur.th.x)<1e-9){var th=cur.th;cur.th=null;$("ans2").classList.add("hide");fin(rw(tries?1:3),th.exp2)}
+else{tries++;$("fb").textContent="❌ 還不對，把你的答案代回原方程式，左右要相等才對。"}};
+function q6a(){var k=pk("q6a",4),m,n,p,x,d,b,L,l;
+if(k==0){m=R(2,6);b=R(1,9);x=m*nz(-5,5);d=x/m+b;
+two("解方程式 x/"+m+" + "+b+" = "+s(d)+"，第一步要怎麼去掉分母？",w_(m),[dv_(m),w_(m+1),w_(m*2)],"分母是 "+m+"，兩邊同乘 "+m+" 就變成整數係數（記得每一項都要乘）。",t(1,m*b)+" = "+s(m*d),x,"x = "+x+"。代入：左邊 "+s(x/m)+" + "+b+" = "+s(d)+" ✔️")}
+else if(k==1){m=R(2,6);l=[2,3,4,5].filter(function(v){return g_(v,m)==1});p=l[R(0,l.length-1)];x=m*nz(-5,5);d=p*x/m;
+two("解方程式 ("+p+"/"+m+")x = "+s(d)+"，第一步怎麼做能去掉分母？",w_(m),[dv_(m),w_(p),w_(m+p)],"兩邊同乘分母 "+m+"，左邊變成 "+p+"x。（也可以乘它的倒數 "+m+"/"+p+"，一步就得到 x。）",t(p,0)+" = "+s(m*d),x,"x = "+x+"。代入：("+p+"/"+m+")×"+s(x)+" = "+s(d)+" ✔️")}
+else if(k==2){m=R(2,6);do{n=R(2,6)}while(n==m);L=lcm(m,n);x=L*nz(-3,3);d=x/m+x/n;
+two("解方程式 x/"+m+" + x/"+n+" = "+s(d)+"，兩邊同乘多少最適合去掉所有分母？",w_(L),[w_(m*n),w_(m+n),w_(L*2),w_(Math.max(m,n)),w_(L+1),w_(L+2)],"要同乘兩個分母的最小公倍數 "+L+"，兩個分數都能變整數。",t(L/m,0)+" + "+t(L/n,0)+" = "+s(L*d),x,"x = "+x+"。代入：左邊 "+s(x/m)+" + "+s(x/n)+" = "+s(d)+" ✔️")}
+else{m=R(2,6);b=R(1,6);d=nz(-5,5);x=m*d-b;
+two("解方程式 (x + "+b+")/"+m+" = "+s(d)+"，第一步要怎麼做？",w_(m),[dv_(m),w_(b),w_(m+b)],"兩邊同乘 "+m+"，左邊的分母就消失了，括號內的 x + "+b+" 保持不變。",t(1,b)+" = "+s(m*d),x,"x = "+x+"。代入：("+s(x)+" + "+b+")/"+m+" = "+s(d)+" ✔️")}}
+function q7a(){var k=pk("q7a",4),a,b,c,d,x,D;
+if(k==0){a=R(2,5);b=nz(-6,6);x=nz(-5,8);c=a*(x+b);
+two("解方程式 "+a+"("+t(1,b)+") = "+s(c)+"，第一步展開括號，哪一個正確？",t(a,a*b)+" = "+s(c),[t(a,b)+" = "+s(c),t(a,-a*b)+" = "+s(c),t(1,a*b)+" = "+s(c)],"分配律：括號裡每一項都要乘 "+a+"，所以 x 和 "+s(b)+" 都要乘。",t(a,a*b)+" = "+s(c),x,"x = "+x+"。代入："+a+"("+s(x)+(b<0?" − ":" + ")+Math.abs(b)+") = "+s(c)+" ✔️")}
+else if(k==1){c=R(5,12);b=R(1,6);x=R(-3,6);d=c-(x+b);
+two("解方程式 "+c+" − ("+t(1,b)+") = "+s(d)+"，第一步展開括號，哪一個正確？",c+" − x − "+b+" = "+s(d),[c+" − x + "+b+" = "+s(d),c+" + x − "+b+" = "+s(d),c+" − x = "+s(d)],"括號前面是負號，括號裡每一項都要變號。",t(-1,c-b)+" = "+s(d),x,"x = "+x+"。代入："+c+" − ("+s(x)+" + "+b+") = "+s(d)+" ✔️")}
+else if(k==2){a=R(2,9);b=R(1,9);x=R(1,9);D=a*x+b;
+two("解方程式 0."+a+"x + 0."+b+" = "+(D/10).toFixed(1)+"，先把小數變整數，兩邊同乘多少最合適？",w_(10),[w_(100),dv_(10),w_(5),w_(2)],"每個小數都只到小數點後一位，同乘 10 就全部變整數。",t(a,b)+" = "+D,x,"x = "+x+"。代入：0."+a+"×"+x+" + 0."+b+" = "+(D/10).toFixed(1)+" ✔️")}
+else{var r=R(0,2),A="無解（沒有任何 x 能讓左右相等）",B="有無限多解（任何數都是解）",C="恰好一個解",Z="只有 x = 0 是解";a=R(2,6);b=R(1,5);
+var q="方程式 "+a+"(x + "+b+") = ";
+if(r==0){d=a*b+R(1,5);mcq(q+a+"x + "+d+"，解的情形是哪一種？",A,[B,C,Z],"左邊展開是 "+a+"x + "+a*b+"，兩邊同減 "+a+"x 後變成 "+a*b+" = "+d+"，這不可能成立，所以無解。")}
+else if(r==1){mcq(q+a+"x + "+a*b+"，解的情形是哪一種？",B,[A,C,Z],"左邊展開就是 "+a+"x + "+a*b+"，兩邊一模一樣，不管 x 是多少都成立。")}
+else{c=a+R(1,3);d=a*b+R(1,6);mcq(q+c+"x + "+d+"，解的情形是哪一種？",C,[A,B,Z],"展開同類項後，x 的係數 "+a+" 和 "+c+" 不同，整理後會得到「"+(a-c)+"x = 某個非 0 的數」，剛好一個解。")}}}
+/* ---- 第8關應用題、加練、寵物照顧 ---- */
+var SP=[["橘貓",["🥚","🐱","😺","🐈","🦁"]],["黑貓",["🥚","🐈‍⬛","😼","🐈‍⬛","🐆"]],["白貓",["🥚","🐈","😸","🐈","🐯"]],["花貓",["🥚","😸","😻","🐈","🐅"]]],PL=["喵～太棒了，我又長大一點！","喵喵！你好聰明～","呼嚕呼嚕，我們一起進化吧！","喵！這題難不倒你！"];
+function pe(){return D.pet.sp<0||stg()==0?"🥚":"🐱"}
+function pbub(m){$("pb").textContent=pe()+" "+(D.pet.sp<0?"先到「寵物」頁領養一隻小貓吧！":D.pet.name+"："+m);var q=$("pb");q.classList.remove("hop2");void q.offsetWidth;q.classList.add("hop2")}
+function careUI(){var P=D.pet;if(P.fd!==today()){P.fd=today();P.fed=0}
+$("spc").classList.toggle("hide",P.sp>=0);$("care").classList.toggle("hide",P.sp<0);
+if(P.sp<0){$("spb").innerHTML=SP.map(function(p,i){return '<button data-i="'+i+'"><span style="display:block;width:70px;margin:0 auto">'+catSVG(i,3,[],1)+'</span>'+p[0]+'</button>'}).join("");return}
+if(document.activeElement!==$("pn"))$("pn").value=P.name;
+$("cT").textContent="❤️ 好感度 "+P.love+"　今天餵食 "+P.fed+" / 3 次・"+(!chk()?"完成今天的鞏固挑戰（打卡）後才能餵小魚乾":P.fed==0?"牠有點餓了…":P.fed<3?"吃得呼嚕呼嚕":"吃飽了，超滿足！");
+$("feed").disabled=P.fed>=3||!chk();skinUI()}
+$("spb").onclick=function(e){var b=e.target.closest("button");if(!b)return;D.pet.sp=+b.dataset.i;save();top2()};
+$("pn").onchange=function(){D.pet.name=this.value.trim()||"咪咪";save();top2()};
+$("feed").onclick=function(){var P=D.pet;if(P.fed>=3||!chk())return;P.fed++;P.love++;save();top2();$("petT").textContent="🐟 "+P.name+"吃得呼嚕呼嚕叫！好感度 +1"};
+function q8a(){var k=pk("q8a",5),m,b,c,x,d,n,p,q,a1,a2,u,pn=D.pet.name||"咪咪";
+if(k==0){m=R(2,4);b=R(1,6);x=R(8,14);c=m*x+b;
+two("爸爸 "+c+" 歲，比小明年齡的 "+m+" 倍多 "+b+" 歲。設小明 x 歲，哪一個方程式正確？",t(m,b)+" = "+c,[t(m,-b)+" = "+c,m+"("+t(1,b)+") = "+c,t(1,m*b)+" = "+c],"「小明的 "+m+" 倍」是 "+m+"x，「多 "+b+" 歲」要再加 "+b+"。",t(m,0)+" = "+(c-b),x,"小明 "+x+" 歲。檢查："+m+"×"+x+" + "+b+" = "+c+" ✔️")}
+else if(k==1){d=R(3,9);u=R(0,1);x=nz(-9,8);c=u?x+d:x-d;
+two("清晨氣溫是 x°C，中午比清晨"+(u?"高":"低")+" "+d+"°C，中午是 "+s(c)+"°C。哪一個方程式正確？",t(1,u?d:-d)+" = "+s(c),[t(1,u?-d:d)+" = "+s(c),t(d,0)+" = "+s(c),d+" − x = "+s(c)],(u?"升高":"降低")+"就是"+(u?"加":"減")+" "+d+"。",t(1,0)+" = "+s(c)+(u?" − ":" + ")+d,x,"清晨 "+s(x)+"°C。檢查："+s(x)+(u?" + ":" − ")+d+" = "+s(c)+" ✔️")}
+else if(k==2){m=R(3,5);x=m*R(10,30);c=x-x/m;
+two(pn+"的小魚乾基金，花掉 1/"+m+" 後還剩 "+c+" 元。設原來有 x 元，哪一個方程式正確？","x − x/"+m+" = "+c,["x − 1/"+m+" = "+c,"x/"+m+" = "+c,"x + x/"+m+" = "+c],"花掉 x/"+m+"，剩下就是 x − x/"+m+"。","("+(m-1)+"/"+m+")x = "+c,x,"原來有 "+x+" 元。檢查："+x+" − "+x/m+" = "+c+" ✔️")}
+else if(k==3){n=R(2,5);b=R(1,5);x=R(10,40);c=n*(x+b);
+two("為了"+pn+"，買 "+n+" 罐貓罐頭，每罐 x 元，每罐另加 "+b+" 元包裝費，共 "+c+" 元。哪一個方程式正確？",n+"("+t(1,b)+") = "+c,[t(n,b)+" = "+c,t(1,n*b)+" = "+c,t(n,-n*b)+" = "+c],"每罐要付 (x + "+b+") 元，"+n+" 罐就乘 "+n+"，所以要用括號。",t(n,n*b)+" = "+c,x,"每罐 "+x+" 元。檢查："+n+"×("+x+" + "+b+") = "+c+" ✔️")}
+else{p=R(3,5);q=R(1,p-2);a2=R(10,20);x=R(3,12);a1=a2+(p-q)*x;
+two("甲桶有 "+a1+" 公升水，每分鐘流出 "+p+" 公升；乙桶有 "+a2+" 公升，每分鐘流出 "+q+" 公升。x 分鐘後兩桶一樣多，哪一個方程式正確？",a1+" − "+p+"x = "+a2+" − "+q+"x",[a1+" + "+p+"x = "+a2+" + "+q+"x",a1+" − "+p+"x = "+a2+" + "+q+"x",a1+" − "+q+"x = "+a2+" − "+p+"x"],"甲桶剩 "+a1+" − "+p+"x，乙桶剩 "+a2+" − "+q+"x，兩者相等。",t(p-q,0)+" = "+(a1-a2),x,x+" 分鐘後。檢查：甲 "+(a1-p*x)+"，乙 "+(a2-q*x)+" ✔️")}}
+function f3(v){return String(+v.toFixed(3))}
+function q9(){var k=pk("q9",5),a,b,c,d,v,e;
+function ws(v){return [v+1,v-1,-v,v+2,v*2,v-2].filter(function(z){return z!=v}).map(s)}
+if(k==0){a=nz(-12,12);b=nz(-12,12);v=a+b;mcq("算算看："+s(a)+" + ("+s(b)+") = ?",s(v),ws(v),"同號相加，符號不變；異號相加，用絕對值大的減小的，符號跟絕對值大的一樣。")}
+else if(k==1){a=nz(-9,9);b=nz(-9,9);if(R(0,1))mcq("算算看：("+s(a)+") × ("+s(b)+") = ?",s(a*b),ws(a*b),"同號相乘得正，異號相乘得負。");else mcq("算算看：("+s(a*b)+") ÷ ("+s(a)+") = ?",s(b),ws(b),"除法的正負號規則和乘法一樣：同號得正，異號得負。")}
+else if(k==2){b=R(2,6);do{d=R(2,6)}while(d==b);a=R(1,b-1);c=R(1,d-1);e=lcm(b,d);var N=a*(e/b)+c*(e/d),g=g_(N,e);v=e/g==1?""+N/g:(N/g)+"/"+(e/g);
+mcq("算算看："+a+"/"+b+" + "+c+"/"+d+" = ?（最簡分數）",v,[(a+c)+"/"+(b+d),N+"/"+e,(N/g+1)+"/"+(e/g),(N/g)+"/"+(e/g+1)],"先通分到分母 "+e+"，分子相加得 "+N+"，再約分。")}
+else if(k==3){if(R(0,1)){a=R(2,9);b=R(2,9);v=a*b/100;mcq("算算看：0."+a+" × 0."+b+" = ?",f3(v),[f3(v*10),f3(v/10),f3(v*100),f3((a+b)/10)],"先當整數算 "+a+"×"+b+"="+a*b+"，兩個小數共 2 位，小數點移回去 2 位。")}
+else{a=R(21,99);b=R(11,a-1);v=(a-b)/10;mcq("算算看："+f3(a/10)+" − "+f3(b/10)+" = ?",f3(v),[f3(v+1),f3(v/10),f3((a+b)/10),f3(v+.1)],"小數點對齊再減：先算 "+a+" − "+b+" = "+(a-b)+"，再放回小數點後一位。")}}
+else{a=R(2,9);b=R(2,9);c=R(1,9);v=a-(b-c);mcq("算算看："+a+" − ("+b+" − "+c+") = ?",s(v),[s(a-b-c),s(a+b-c),s(a+b+c),s(v+2)],"括號前是負號，括號內每一項變號："+a+" − "+b+" + "+c+"。")}}
+/* ---- 貓咪互動 ---- */
+var SLOT={"魔法帽":"aTop","皇冠":"aTop","星星光環":"aTop","酷墨鏡":"aFace","蝴蝶結":"aEar","小鈴鐺":"aBell","圍巾":"aNeck","毛線球":"aSide"},
+LN={"魔法帽":"紳士貓上線！","酷墨鏡":"我是最酷的貓！","蝴蝶結":"我可愛嗎？","圍巾":"暖呼呼～","皇冠":"本喵是貓皇！","星星光環":"我閃閃發亮！","小鈴鐺":"叮鈴叮鈴～","毛線球":"我要玩毛線球！"},
+TALK=["喵～","呼嚕呼嚕…","再摸一下嘛！","今天也一起學數學吧！","我最喜歡你了～","喵嗚！"];
+function dress(){var ids=["aTop","aFace","aEar","aNeck","aSide"],lines=[];ids.forEach(function(i){$(i).textContent=""});
+D.worn.forEach(function(w){ITEMS.forEach(function(it){if(it[0]==w&&SLOT[it[1]]){$(SLOT[it[1]]).textContent=w;lines.push(LN[it[1]])}})});}
+function poke(){var g=$("stg"),P=D.pet;g.classList.remove("hop");void g.offsetWidth;g.classList.add("hop");
+if(P.sp<0){$("say").textContent="先領養一隻小貓吧！";return}
+var ln=[];D.worn.forEach(function(w){ITEMS.forEach(function(it){if(it[0]==w&&LN[it[1]])ln.push(LN[it[1]])})});var m=(ln.length&&R(0,1))?ln[R(0,ln.length-1)]:TALK[R(0,TALK.length-1)];
+if(P.pd!==today()){P.pd=today();P.love++;save();careUI();m="今天第一次摸摸，好感度 +1 ❤️"}
+$("say").textContent=P.name+"："+m;
+for(var i=0;i<3;i++){var h=document.createElement("span");h.className="h";h.textContent=["❤️","💕","✨"][i%3];h.style.left=R(25,75)+"%";h.style.animationDelay=(i*.15)+"s";$("hearts").appendChild(h);(function(x){setTimeout(function(){if(x.parentNode)x.parentNode.removeChild(x)},1500)})(h)}}
+$("stg").onclick=poke;$("stg").onkeydown=function(e){if(e.key=="Enter"||e.key==" "){e.preventDefault();poke()}};
+if(typeof window!=="undefined"&&window.setInterval)window.setInterval(function(){if(!document.hidden&&!$("pet").classList.contains("hide")&&D.pet.sp>=0)$("say").textContent=D.pet.name+"："+TALK[R(0,TALK.length-1)]},9000);
+/* ---- 正面貓咪 SVG ---- */
+var CU=0;
+var BR=[{b:"#f4a640",l:"#ffd08a",d:"#d9822b",o:"#b5651d",v:"#fff0d6",e:"#4fae5b",ed:"#1f6b34"},{b:"#4a4659",l:"#76718c",d:"#2c2936",o:"#1c1a24",v:"#6b6680",e:"#ffd23f",ed:"#c9901a"},{b:"#fbf9f6",l:"#ffffff",d:"#d9d2c8",o:"#b8aea2",v:"#ffffff",e:"#5aa7ec",ed:"#2a6cb8"},{b:"#fdfbf7",l:"#ffffff",d:"#e8d3b0",o:"#b8aea2",v:"#ffffff",e:"#e5b34a",ed:"#a8741a"}];
+function stg(){var r=0;for(var i=0;i<STAGES.length;i++)if(D.solved>=STAGES[i][0])r=i;return r}
+function catSVG(sp,st,w,sm){var SK=(sm!==1&&SKIN>=0)?SKINS[SKIN].p:null;if(SK)sp=-1;var c=SK||BR[sp],u="c"+(++CU)+"_",nm={},ol='stroke="'+c.o+'" stroke-width="2.5" stroke-linejoin="round"',S=[0,.6,.8,1,1][st],
+G='fill="url(#'+u+'g)"',o='<svg viewBox="0 0 200 220" role="img" aria-label="貓咪"><defs><radialGradient id="'+u+'g" cx=".35" cy=".28" r=".9"><stop offset="0" stop-color="'+c.l+'"/><stop offset=".55" stop-color="'+c.b+'"/><stop offset="1" stop-color="'+c.d+'"/></radialGradient><linearGradient id="'+u+'e" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+c.ed+'"/><stop offset="1" stop-color="'+c.e+'"/></linearGradient><clipPath id="'+u+'h"><ellipse cx="100" cy="92" rx="52" ry="44"/></clipPath></defs>';
+w.forEach(function(e){ITEMS.forEach(function(it){if(it[0]==e)nm[it[1]]=1})});
+if(st==4)o+='<circle class="pulse" cx="100" cy="120" r="96" fill="#ffd23f" opacity=".25"/><text x="14" y="44" font-size="22">✨</text><text x="168" y="70" font-size="20">✨</text>';
+if(st==0)return o+'<g class="wob"><ellipse cx="100" cy="150" rx="46" ry="58" fill="#fdf3dc" '+ol+'/><ellipse cx="84" cy="124" rx="10" ry="16" fill="#fff" opacity=".6" transform="rotate(20 84 124)"/><circle cx="84" cy="138" r="7" fill="'+c.b+'"/><circle cx="118" cy="160" r="9" fill="'+c.b+'"/><circle cx="96" cy="178" r="5" fill="'+c.b+'"/></g></svg>';
+function eye(X,sg){return '<ellipse cx="'+X+'" cy="92" rx="12" ry="15" fill="#fff"/><ellipse cx="'+X+'" cy="94" rx="9.5" ry="12.5" fill="url(#'+u+'e)"/><ellipse cx="'+X+'" cy="94" rx="4.5" ry="9" fill="#14121a"/><ellipse cx="'+(X-3)+'" cy="87" rx="4" ry="5" fill="#fff"/><circle cx="'+(X+4)+'" cy="100" r="2.2" fill="#fff" opacity=".9"/><path d="M'+(X-12.5)+' 90Q'+X+' 70 '+(X+12.5)+' 90" stroke="#2a2230" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M'+(X+sg*12)+' 88l'+(sg*5)+' -4" stroke="#2a2230" stroke-width="2.5" stroke-linecap="round"/>'}
+var tp='M138 172C178 174 190 130 168 108';
+o+='<g transform="translate(100 218) scale('+S+') translate(-100 -218)"><ellipse cx="100" cy="210" rx="54" ry="7" fill="rgba(0,0,0,.13)"/><g class="bob">';
+o+='<g class="tail"><path d="'+tp+'" stroke="'+c.o+'" stroke-width="20" fill="none" stroke-linecap="round"/><path d="'+tp+'" stroke="'+c.b+'" stroke-width="15" fill="none" stroke-linecap="round"/>'+(sp==0?'<path d="'+tp+'" stroke="'+c.d+'" stroke-width="15" fill="none" stroke-dasharray="7 15" stroke-dashoffset="-4"/>':'')+'<path d="'+tp+'" stroke="'+c.l+'" stroke-width="4" fill="none" stroke-linecap="round" opacity=".5" transform="translate(-2 -2)"/></g>';
+o+='<path d="M64 138C48 162 54 198 100 199C146 198 152 162 136 138Z" '+G+' '+ol+'/><ellipse cx="100" cy="172" rx="25" ry="27" fill="'+c.v+'" opacity=".9"/><path d="M90 152l5 9 5-9 5 9 5-9" stroke="'+c.o+'" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".35"/>';
+if(sp==0)o+='<path d="M58 160q9 2 11 11M60 176q8 1 10 9M142 160q-9 2-11 11M140 176q-8 1-10 9" stroke="'+c.d+'" stroke-width="4" stroke-linecap="round" fill="none"/>';
+if(sp==3)o+='<ellipse cx="124" cy="172" rx="14" ry="16" fill="#35323d" opacity=".9"/>';
+o+='<path d="M58 76Q50 32 62 22Q84 30 98 54Z" '+G+' '+ol+'/><path d="M142 76Q150 32 138 22Q116 30 102 54Z" '+G+' '+ol+'/><path d="M67 62Q64 40 70 34Q83 41 91 55Z" fill="#f7a8b8"/><path d="M133 62Q136 40 130 34Q117 41 109 55Z" fill="#f7a8b8"/>';
+o+='<path d="M50 98l-10 7 11 4z" fill="'+c.b+'" '+ol+'/><path d="M150 98l10 7-11 4z" fill="'+c.b+'" '+ol+'/><ellipse cx="100" cy="92" rx="52" ry="44" '+G+' '+ol+'/>';
+o+='<g clip-path="url(#'+u+'h)">'+(sp==3?'<circle cx="64" cy="60" r="20" fill="#eaa04a"/><ellipse cx="144" cy="62" rx="20" ry="16" fill="#35323d"/>':'')+(sp==0?'<path d="M92 50q2 8 0 16M100 48v18M108 50q-2 8 0 16" stroke="'+c.d+'" stroke-width="4" stroke-linecap="round" fill="none"/>':'')+'</g>';
+o+='<ellipse cx="100" cy="108" rx="21" ry="15" fill="'+c.v+'" opacity=".92"/><ellipse cx="78" cy="62" rx="16" ry="8" fill="#fff" opacity=".22" transform="rotate(-25 78 62)"/><ellipse cx="66" cy="108" rx="9" ry="6" fill="#ff8fa8" opacity=".4"/><ellipse cx="134" cy="108" rx="9" ry="6" fill="#ff8fa8" opacity=".4"/>';
+o+='<g class="blink">'+eye(79,-1)+eye(121,1)+'</g>';
+o+='<path d="M94 103q6-5 12 0q-1 6-6 8q-5-2-6-8z" fill="#f08aa0" stroke="#c9667c" stroke-width="1"/><ellipse cx="97.5" cy="104" rx="2.2" ry="1.2" fill="#fff" opacity=".7"/><path d="M100 111v3M100 114q-6 7-13 2M100 114q6 7 13 2" stroke="#7a4a4a" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M64 106Q48 100 34 103M64 112Q48 112 35 117M136 106Q152 100 166 103M136 112Q152 112 165 117" stroke="rgba(70,60,70,.55)" stroke-width="1.6" fill="none" stroke-linecap="round"/>';
+o+='<g><ellipse cx="80" cy="192" rx="16" ry="11" '+G+' '+ol+'/><path d="M74 190v7M81 189v8M88 190v7" stroke="'+c.o+'" stroke-width="1.5" stroke-linecap="round" opacity=".6"/></g><g class="'+(nm["毛線球"]?"play":"")+'"><ellipse cx="120" cy="192" rx="16" ry="11" '+G+' '+ol+'/><path d="M112 190v7M119 189v8M126 190v7" stroke="'+c.o+'" stroke-width="1.5" stroke-linecap="round" opacity=".6"/></g>';
+if(nm["圍巾"])o+='<path d="M60 130Q100 152 140 130" stroke="#d64550" stroke-width="15" fill="none" stroke-linecap="round"/><polygon points="116,142 130,140 134,174 120,176" fill="#d64550"/>';
+else if(nm["小鈴鐺"])o+='<path d="M64 128Q100 150 136 128" stroke="#c0392b" stroke-width="6" fill="none" stroke-linecap="round"/>';
+if(nm["小鈴鐺"])o+='<g class="bell"><circle cx="100" cy="147" r="8" fill="#ffcc33" stroke="#b8860b" stroke-width="2"/><path d="M93 147h14" stroke="#b8860b" stroke-width="1.5"/><circle cx="100" cy="152" r="1.8" fill="#7a5a00"/></g>';
+if(nm["魔法帽"])o+='<ellipse cx="100" cy="54" rx="36" ry="8" fill="#222"/><rect x="76" y="14" width="48" height="40" rx="4" fill="#222"/><rect x="76" y="40" width="48" height="8" fill="#c0392b"/>';
+if(nm["皇冠"])o+='<polygon points="76,56 78,26 90,40 100,22 110,40 122,26 124,56" fill="#ffcc33" stroke="#b8860b" stroke-width="2"/><circle cx="100" cy="32" r="3" fill="#d64550"/>';
+if(nm["星星光環"])o+='<ellipse class="pulse" cx="100" cy="30" rx="32" ry="8" fill="none" stroke="#ffd23f" stroke-width="5"/>';
+if(nm["酷墨鏡"])o+='<rect x="66" y="80" width="30" height="20" rx="8" fill="#111"/><rect x="104" y="80" width="30" height="20" rx="8" fill="#111"/><path d="M96 88h8" stroke="#111" stroke-width="3"/><path d="M70 85l9-3M130 85l-9-3" stroke="#fff" stroke-width="2" opacity=".5"/>';
+if(nm["蝴蝶結"])o+='<g transform="translate(130 52)"><polygon points="0,0 -16,-9 -16,9" fill="#ff7aa8"/><polygon points="0,0 16,-9 16,9" fill="#ff7aa8"/><circle r="5" fill="#d6366f"/></g>';
+if(nm["毛線球"])o+='<g class="yarn"><circle cx="146" cy="204" r="13" fill="#7e57c2"/><path d="M135 200q11 6 22-2M137 208q10 5 19-3M141 194q6 8 10 14" stroke="#b39ddb" fill="none" stroke-width="2"/><path d="M158 208q18 6 22-6" stroke="#7e57c2" stroke-width="2.5" fill="none"/></g>';
+return o+'</g></g></svg>'}
+function drawCat(){var P=D.pet;SKIN=P.sp<0?-1:P.skin;$("catbox").innerHTML=catSVG(P.sp<0?0:P.sp,P.sp<0?0:stg(),D.worn)}
+function wear(e){var nm;ITEMS.forEach(function(it){if(it[0]==e)nm=it[1]});D.worn=D.worn.filter(function(x){var n2;ITEMS.forEach(function(it){if(it[0]==x)n2=it[1]});return SLOT[n2]!=SLOT[nm]});D.worn.push(e)}
+/* ---- 題型庫（第一階段加料 + 第二階段） ---- */
+var LK={},ST=null,TG=["【仿段考】","【仿會考】"];
+function pick(n,fs){var k;do{k=R(0,fs.length-1)}while(fs.length>1&&k===LK[n]);LK[n]=k;fs[k]()}
+function pk(n,m){var k;do{k=R(0,m-1)}while(m>1&&k===LK[n]);LK[n]=k;return k}
+function pr(v){return v<0?"("+v+")":""+v}
+function Q(q,c,ws,exp){mcq((ST?TG[R(0,1)]:"")+q,c,ws,exp)}
+function num(q,x,exp,o){o=o||{};var u=o.u||"",pre=o.pre||"",f=function(v){return pre+(o.neg?s(v):v)+u},seen={},w=[];(o.ex||[]).concat([x+1,x-1,x+2,x-2,x*2,x+3,x-3]).forEach(function(v){if(v!=x&&(o.neg||v>0)&&!seen[v]){seen[v]=1;w.push(f(v))}});Q(q,f(x),w.slice(0,3),exp)}
+function td(a,b,v){var r="";if(a)r=(a<0?"−":"")+(Math.abs(a)/10).toFixed(1)+v;if(b)r+=(r?(b>0?" + ":" − "):(b<0?"−":""))+(Math.abs(b)/10).toFixed(1);return r||"0"}
+function mf2(){var m=R(2,5),n,x=nz(-6,8),a,c;do{n=R(2,5)}while(n==m);a=((-x)%m+m)%m;if(!a)a=m;c=((x)%n+n)%n;if(!c)c=n;var e=(x+a)/m-(x-c)/n;if(e==0)return mf2();return{m:m,n:n,a:a,c:c,L:lcm(m,n),e:e,x:x}}
+/* 第1關 */
+function q1b(){var k=pk("q1b",5),a,b,c,d,x,p,m;
+if(k==0){x=R(3,9);d=R(2,8);p=2*(x+x+d);Q("長方形的寬為 x 公分，長比寬多 "+d+" 公分，周長是 "+p+" 公分，哪一個方程式正確？","2[x + (x + "+d+")] = "+p,["x + (x + "+d+") = "+p,"2x + "+d+" = "+p,"x(x + "+d+") = "+p],"周長 = 2 ×（長 + 寬），長是 x + "+d+"，寬是 x。")}
+else if(k==1){b=R(20,90);p=R(5,15);x=R(3,10);c=b+p*x;Q("小明已有 "+b+" 元，之後每週再存 "+p+" 元，x 週後共有 "+c+" 元，哪一個方程式正確？",b+" + "+p+"x = "+c,[p+" + "+b+"x = "+c,"("+b+" + "+p+")x = "+c,b+" − "+p+"x = "+c],"原有 "+b+" 元，再加上每週 "+p+" 元存了 x 週，是 "+p+"x。")}
+else if(k==2){a=R(70,85);b=R(86,98);d=R(80,90);Q("三次數學小考成績是 "+a+"、x、"+b+"，平均是 "+d+" 分，哪一個方程式正確？","("+a+" + x + "+b+")/3 = "+d,[a+" + x + "+b+"/3 = "+d,"("+a+" + x + "+b+")/2 = "+d,a+" + x + "+b+" = "+d],"平均 = 總和 ÷ 次數，三個分數要先加起來再除以 3。")}
+else if(k==3){p=[10,20,25,30][R(0,3)];x=20*R(5,30);c=x*(100+p)/100;Q("某商品原價 x 元，漲價 "+p+"% 後的售價是 "+c+" 元，哪一個方程式正確？",(1+p/100)+"x = "+c,[(p/100)+"x = "+c,"x + "+p+" = "+c,(1-p/100)+"x = "+c],"漲價 "+p+"% 表示變成原價的 "+(100+p)+"%，也就是 "+(1+p/100)+" 倍。")}
+else{m=R(2,5);b=R(2,9);c=m*R(3,9)+b;Q("方程式 "+m+"x + "+b+" = "+c+" 可以表示下列哪一個情境？","每本筆記本 x 元，買 "+m+" 本再加 "+b+" 元的提袋，共 "+c+" 元",["每本筆記本 x 元，買 "+m+" 本，用折價券折 "+b+" 元，共 "+c+" 元","每本筆記本 x 元，買 "+b+" 本再加 "+m+" 元的提袋，共 "+c+" 元","每本筆記本 x 元，買 "+(m+b)+" 本，共 "+c+" 元"],m+"x 是 "+m+" 本的錢，+ "+b+" 是提袋的費用。")}}
+function q1(){pick("q1",[q1a,q1b])}
+/* 第2關 */
+function isRoot(){var e=gen(R(2,4)),k=R(0,1)?e.x:e.x+nz(-3,3),L=e.a*k+e.b,Rr=e.c*k+e.d,q="x = "+s(k)+" 是不是方程式 "+eqs(e)+" 的解？";
+if(L==Rr)Q(q,"是，代入後左右兩邊都等於 "+L,["不是，代入後左邊是 "+L+"，右邊是 "+(L+2),"不是，代入後左邊是 "+(L-1)+"，右邊是 "+L,"是，代入後左右兩邊都等於 "+(L+1)],"代入 x = "+s(k)+"：左邊 "+L+"，右邊 "+Rr+"，相等，所以是解。");
+else Q(q,"不是，代入後左邊是 "+L+"，右邊是 "+Rr,["是，代入後左右兩邊都等於 "+L,"是，代入後左右兩邊都等於 "+Rr,"不是，代入後左邊是 "+Rr+"，右邊是 "+L],"代入 x = "+s(k)+"：左邊 "+L+"，右邊 "+Rr+"，不相等，所以不是解。")}
+function linearPick(){var A=["2x + 3 = 7","3(x − 1) = x + 5","x/2 − 1 = 4","0.5x = 3","5 − x = 2x","4x = 20 − x"],B=["x² + 1 = 10","x + y = 5","3 + 5 = 8","1/x + 2 = 4","2x + 3 > 7","xy = 6","x² = 2x + 3"];Q("下列哪一個是一元一次方程式？",A[R(0,A.length-1)],sh(B.slice()).slice(0,3),"一元一次方程式只有一個未知數、未知數的次數是 1，而且要有等號。")}
+function evalExpr(){var a=nz(-6,6),b=nz(-9,9),k=nz(-5,6),v=a*k+b;Q("當 x = "+s(k)+" 時，"+t(a,b)+" 的值是多少？",s(v),[s(v+a),s(a*k-b),s(a+k+b),s(-v),s(v+1),s(v-1)],"把 x 換成 "+pr(k)+"："+pr(a)+"×"+pr(k)+" + "+pr(b)+" = "+s(v)+"。")}
+function q2(){pick("q2",[q2a,isRoot,linearPick,evalExpr])}
+/* 第3關 */
+function axA(){var ch=["c","k","m"][R(0,2)];Q("已知 a = b，下列哪一個式子不一定成立？","a ÷ "+ch+" = b ÷ "+ch,["a + "+ch+" = b + "+ch,"a − "+ch+" = b − "+ch,ch+"a = "+ch+"b"],"等式兩邊可以同加、同減、同乘任何數，但不能同除以 0。"+ch+" 如果是 0，就不能除。")}
+function axB(){var a=R(3,9),b=R(10,20),c=R(2,5),d=R(2,6);Q("下列哪一個等式變形是錯的？","由 x − "+a+" = "+b+" 得 x = "+b+" − "+a,["由 x + "+a+" = "+b+" 得 x = "+b+" − "+a,"由 "+c+"x = "+c*d+" 得 x = "+c*d+" ÷ "+c,"由 x ÷ "+d+" = "+c+" 得 x = "+c+" × "+d],"x − "+a+" = "+b+" 要在兩邊同時 ＋ "+a+"，得 x = "+b+" + "+a+"，不是 − "+a+"。")}
+function axC(){var k=R(2,9),m=R(3,9),r=R(0,3),w=["兩邊同時 ＋ "+k,"兩邊同時 － "+k,"兩邊同時 × "+k,"兩邊同時 ÷ "+k],ex=["由 x − "+k+" = "+m+" 得 x = "+(m+k),"由 x + "+k+" = "+(m+k)+" 得 x = "+m,"由 x ÷ "+k+" = "+m+" 得 x = "+(m*k),"由 "+k+"x = "+(m*k)+" 得 x = "+m][r],a=w[r];Q(ex+"，是利用等量公理的哪一個性質？",a,w.filter(function(z){return z!=a}),"要消掉原式中的運算，就做相反的運算，而且兩邊要同時做。")}
+function q3b(){pick("q3b",[axA,axB,axC])}
+function q3(){pick("q3",[q3a,q3b])}
+/* 第4、5關 */
+function sA_const(){var k,a,b,c,m;
+if(R(0,1)){k=nz(-4,6);a=nz(-5,6);b=R(1,9);c=a*k+b;num("若 x = "+s(k)+" 是方程式 ax + "+b+" = "+s(c)+" 的解，則 a = ？",a,"把 x = "+s(k)+" 代入："+pr(k)+"a + "+b+" = "+s(c)+"，"+pr(k)+"a = "+s(c-b)+"，a = "+s(a)+"。",{neg:true,pre:"a = ",ex:[c-b,-a]})}
+else{m=R(2,5);k=R(2,6);c=R(1,m*k-1);a=m*k-c;num("若 x = "+k+" 是方程式 "+m+"x − a = "+c+" 的解，則 a = ？",a,"把 x = "+k+" 代入："+m*k+" − a = "+c+"，a = "+a+"。",{pre:"a = ",ex:[m*k+c,k,c]})}}
+function sB_error(){var x=nz(-4,6),a=R(2,5),b=R(1,6),c=R(1,a-1),d=a*(x+b)-c*x,A=a-c,B=d-a*b,E=R(0,3),s1=t(a,a*b)+" = "+t(c,d),s2=t(a,0)+" − "+t(c,0)+" = "+s(d)+" − "+a*b,s3=t(A,0)+" = "+s(B),ex=["三個步驟都沒有錯","","",""];
+ex[0]="三個步驟都正確，x = "+s(x)+"。";
+if(E==1){s1=t(a,b)+" = "+t(c,d);s2=t(a,0)+" − "+t(c,0)+" = "+s(d)+" − "+b;s3=t(A,0)+" = "+s(d-b);ex[1]="去括號時，"+a+" 要乘括號內的每一項，是 "+a+"x + "+a*b+"，不是 "+a+"x + "+b+"。"}
+if(E==2){s2=t(a,0)+" − "+t(c,0)+" = "+s(d)+" + "+a*b;s3=t(A,0)+" = "+s(d+a*b);ex[2]="移項要變號：左邊的 + "+a*b+" 移到右邊要變成 − "+a*b+"。"}
+if(E==3){s3=t(a+c,0)+" = "+s(B);ex[3]="合併 "+t(a,0)+" − "+t(c,0)+" 要得到 "+t(A,0)+"，不是 "+t(a+c,0)+"。"}
+var lab=["三個步驟都沒有錯","第 1 步","第 2 步","第 3 步"];
+Q("小明解方程式 "+a+"("+t(1,b)+") = "+t(c,d)+" 的過程如下：\n第 1 步："+s1+"\n第 2 步："+s2+"\n第 3 步："+s3+"\n他從哪一個步驟開始出錯？",lab[E],lab.filter(function(z,i){return i!=E}),ex[E])}
+function q4(){var l=[1,2,3,3,4,4,5][Math.min(6,D.u[3])];pick("q4",[function(){q4L(l)},function(){q4L(l)},sA_const])}
+function moveSel(){var a=R(3,6),c=R(1,a-1),b=R(1,9),d=nz(-9,9);Q("將方程式 "+t(a,b)+" = "+t(c,d)+" 移項，使含 x 的項在左邊、常數項在右邊，下列哪一個正確？",t(a,0)+" − "+t(c,0)+" = "+s(d)+" − "+b,[t(a,0)+" + "+t(c,0)+" = "+s(d)+" − "+b,t(a,0)+" − "+t(c,0)+" = "+s(d)+" + "+b,t(a,0)+" + "+t(c,0)+" = "+s(d)+" + "+b],"移項要變號：右邊的 "+t(c,0)+" 移到左邊變成 −，左邊的 + "+b+" 移到右邊變成 − "+b+"。")}
+function q5(){pick("q5",[q5a,moveSel,sB_error])}
+/* 第6、7關 */
+function sC_frac1(){var m=R(2,6),n,L,x,d;do{n=R(2,6)}while(n==m);L=lcm(m,n);x=L*nz(-2,3);d=x/m+x/n;num("解方程式 x/"+m+" + x/"+n+" = "+s(d)+"，x = ？",x,"同乘 "+L+"："+t(L/m,0)+" + "+t(L/n,0)+" = "+s(L*d)+"，"+t(L/m+L/n,0)+" = "+s(L*d)+"，x = "+s(x)+"。",{neg:true,pre:"x = ",ex:[d,-x]})}
+function sC_frac2(){var f=mf2();num("解方程式 ("+t(1,f.a)+")/"+f.m+" − ("+t(1,-f.c)+")/"+f.n+" = "+s(f.e)+"，x = ？",f.x,"兩邊同乘 "+f.L+"："+(f.L/f.m)+"("+t(1,f.a)+") − "+(f.L/f.n)+"("+t(1,-f.c)+") = "+s(f.L*f.e)+"，去括號後解得 x = "+s(f.x)+"。",{neg:true,pre:"x = ",ex:[-f.x]})}
+function sC_dec(){var e=gen(R(4,5));num("解方程式 "+td(e.a,e.b,"x")+" = "+td(e.c,e.d,"x")+"，x = ？",e.x,"兩邊同乘 10 化成整數："+eqs(e)+"，解得 x = "+s(e.x)+"。",{neg:true,pre:"x = ",ex:[-e.x]})}
+function sC_fraccoef(){var p=R(2,4),q=R(p+1,7),k=nz(-4,5),c=R(1,9),x,d;while(g_(p,q)!=1)q++;x=q*k;d=p*k-c;num("解方程式 ("+p+"/"+q+")x − "+c+" = "+s(d)+"，x = ？",x,"移項："+"("+p+"/"+q+")x = "+s(d+c)+"，兩邊同乘 "+q+"："+p+"x = "+s(q*(d+c))+"，x = "+s(x)+"。",{neg:true,pre:"x = ",ex:[p*k,d+c,-x]})}
+function sC_mixed(){var m=[4,5,10][R(0,2)],p=[2,3,5][R(0,2)],k=nz(-2,3),x=20*k,d=x/m+p*x/10,L=lcm(m,10);num("解方程式 x/"+m+" + 0."+p+"x = "+s(d)+"，x = ？",x,"同乘 "+L+"："+t(L/m,0)+" + "+t(p*L/10,0)+" = "+s(L*d)+"，"+t(L/m+p*L/10,0)+" = "+s(L*d)+"，x = "+s(x)+"。",{neg:true,pre:"x = ",ex:[d,-x]})}
+function sC_first(){var f=mf2(),A=f.L/f.m-f.L/f.n,K=(f.L/f.m)*f.a+(f.L/f.n)*f.c,E=f.L*f.e,P=function(u,v){return u+"("+t(1,v)+")"},good=P(f.L/f.m,f.a)+" − "+P(f.L/f.n,-f.c)+" = "+s(E);
+two("解方程式 ("+t(1,f.a)+")/"+f.m+" − ("+t(1,-f.c)+")/"+f.n+" = "+s(f.e)+"。兩邊同乘 "+f.L+" 後，得到哪一個式子？",good,[P(f.L/f.m,f.a)+" − "+P(f.L/f.n,-f.c)+" = "+s(f.e),P(f.L/f.n,f.a)+" − "+P(f.L/f.m,-f.c)+" = "+s(E),P(f.L/f.m,f.a)+" + "+P(f.L/f.n,-f.c)+" = "+s(E)],"每一項（包含等號右邊）都要同乘 "+f.L+"，所以分子變成 "+(f.L/f.m)+"("+t(1,f.a)+") 和 "+(f.L/f.n)+"("+t(1,-f.c)+")。",t(A,K)+" = "+s(E),f.x,"整理：x = "+s(f.x)+"。檢查：("+(f.x+f.a)+")/"+f.m+" − ("+(f.x-f.c)+")/"+f.n+" = "+s(f.e)+" ✔️")}
+function q6(){pick("q6",[q6a,sC_first,sC_fraccoef,sC_mixed])}
+function sB_neg(){var a=R(2,4),b=R(1,5),m=R(5,12),x=R(-3,6),d=m-a*(x-b);num("解方程式 "+m+" − "+a+"("+t(1,-b)+") = "+s(d)+"，x = ？",x,"去括號（負號讓括號內每一項變號）："+m+" − "+a+"x + "+a*b+" = "+s(d)+"，"+a+"x = "+s(m+a*b-d)+"，x = "+s(x)+"。",{neg:true,pre:"x = ",ex:[-x]})}
+function paramSol(){var p=R(2,6),b=R(1,6),d=b+R(1,5);
+if(R(0,1))Q("若方程式 "+p+"x + "+b+" = ax + "+b+" 有無限多解，則 a = ？","a = "+p,["a = 0","a = "+(p+1),"a = "+(p-1),"a = "+b],"兩邊常數項已經相同，x 的項也要相同，才會讓每個 x 都成立，所以 a = "+p+"。");
+else Q("若方程式 ax + "+b+" = "+p+"x + "+d+" 無解，則 a = ？","a = "+p,["a = "+(p+1),"a = "+(p-1),"a = 0","a = "+d],"整理成 (a − "+p+")x = "+(d-b)+"。要無解，必須 a − "+p+" = 0，而右邊 "+(d-b)+" 不是 0，所以 a = "+p+"。")}
+function q7(){pick("q7",[q7a,paramSol,sC_dec,sB_neg])}
+/* 年齡、數字 */
+function sD_age1(){var x=R(2,9),S=R(5,12),k=R(2,4),F=k*(S+x)-x;num("今年爸爸 "+F+" 歲，兒子 "+S+" 歲，幾年後爸爸的年齡剛好是兒子的 "+k+" 倍？",x,"設 x 年後：「"+F+" + x = "+k+"("+S+" + x)」，"+F+" + x = "+k*S+" + "+k+"x，"+(F-k*S)+" = "+(k-1)+"x，x = "+x+"。",{u:" 年後",ex:[F-k*S]})}
+function sD_age2(){var n=R(2,6),k=R(2,5),S=R(n+3,16),F=k*(S-n)+n;num("今年爸爸 "+F+" 歲，"+n+" 年前爸爸的年齡是兒子的 "+k+" 倍，今年兒子幾歲？",S,"設今年兒子 x 歲，"+n+" 年前：「"+F+" − "+n+" = "+k+"(x − "+n+")」，"+(F-n)+" = "+k+"x − "+k*n+"，x = "+S+"。",{u:" 歲",ex:[S-n]})}
+function sD_sum(){var x=R(8,15),d=R(22,30),t2=2*x+d;num("媽媽比女兒大 "+d+" 歲，兩人年齡的和是 "+t2+" 歲，女兒幾歲？",x,"設女兒 x 歲，媽媽 x + "+d+" 歲：「x + (x + "+d+") = "+t2+"」，2x = "+(t2-d)+"，x = "+x+"。",{u:" 歲",ex:[x+d,t2-d]})}
+function sD_consec(){var st=R(0,1)?1:2,ty=st==1?"連續整數":(R(0,1)?"連續偶數":"連續奇數"),x=R(3,20),S,big;if(ty=="連續偶數"&&x%2)x++;if(ty=="連續奇數"&&x%2==0)x++;S=3*x+3*st;big=x+2*st;num("三個"+ty+"的和是 "+S+"，其中最大的數是多少？",big,"設最小的數是 x，三個數是 x、x + "+st+"、x + "+2*st+"：3x + "+3*st+" = "+S+"，x = "+x+"，最大的是 "+big+"。",{ex:[x,x+st]})}
+function sD_digit(){var x=R(1,4),S=3*x,N=12*x;num("一個兩位數，個位數字是十位數字的 2 倍，且兩個數字的和是 "+S+"，這個兩位數是多少？",N,"設十位數字是 x，個位數字是 2x：x + 2x = "+S+"，x = "+x+"，兩個數字是 "+x+" 和 "+2*x+"，所以這個數是 "+N+"。",{ex:[21*x,S]})}
+function sD_extra(){var p=R(3,6),b=R(3,9),c=R(3,9),x=b+c,tot=p*x+b,ask=R(0,1);num("老師把一批筆記本發給學生，每人 "+p+" 本會多出 "+b+" 本，每人 "+(p+1)+" 本會少 "+c+" 本。"+(ask?"這批筆記本共有幾本？":"學生共有幾人？"),ask?tot:x,"設學生 x 人：「"+p+"x + "+b+" = "+(p+1)+"x − "+c+"」，x = "+x+"，筆記本共 "+p+"×"+x+" + "+b+" = "+tot+" 本。",{ex:[ask?x:tot]})}
+/* 價錢、折扣、方案 */
+function sE_disc(){var d=R(6,9),x=10*R(5,30),c=x*d/10;num("某商品打 "+d+" 折後的售價是 "+c+" 元，這項商品的原價是多少元？",x,"打 "+d+" 折表示賣原價的 "+d+"/10。設原價 x 元：「"+(d/10)+"x = "+c+"」，x = "+x+"。",{u:" 元",ex:[Math.round(c*(20-d)/10),c+(10-d)*10]})}
+function sE_markup(){var p=[10,20,25,50][R(0,3)],up=R(0,1),x=20*R(3,25),f=100+(up?p:-p),c=x*f/100;num("某商品先"+(up?"漲價":"降價")+" "+p+"%，變成 "+c+" 元，這項商品原來的價格是多少元？",x,"設原價 x 元：「x × "+(f/100)+" = "+c+"」，x = "+x+"。",{u:" 元",ex:[Math.round(c*(200-f)/100)]})}
+function sE_plan(){var p=R(1,3),q=p+R(1,3),x=R(10,40),a=(q-p)*x;num("甲方案：月租費 "+a+" 元，每分鐘通話費 "+p+" 元；乙方案：沒有月租費，每分鐘通話費 "+q+" 元。一個月通話幾分鐘時，兩個方案的費用一樣？",x,"設通話 x 分鐘：「"+a+" + "+p+"x = "+q+"x」，"+a+" = "+(q-p)+"x，x = "+x+"。",{u:" 分鐘",ex:[Math.round(a/q),Math.round(a/(p+q))]})}
+function sE_two(){var a=R(10,20),b=a+R(5,15),n=R(8,15),x=R(2,n-2),T=a*(n-x)+b*x;num("文具店的原子筆每支 "+a+" 元，筆記本每本 "+b+" 元。小美共買了 "+n+" 件，花了 "+T+" 元，她買了幾本筆記本？",x,"設筆記本 x 本，原子筆 ("+n+" − x) 支：「"+a+"("+n+" − x) + "+b+"x = "+T+"」，"+a*n+" + "+(b-a)+"x = "+T+"，x = "+x+"。",{u:" 本",ex:[n-x]})}
+function sE_save(){var p=R(2,5),q=p+R(2,5),x=R(3,12),b=R(20,50),a=b+(q-p)*x;num("哥哥有 "+a+" 元，每週存 "+p+" 元；弟弟有 "+b+" 元，每週存 "+q+" 元。幾週後兩人的錢一樣多？",x,"設 x 週後：「"+a+" + "+p+"x = "+b+" + "+q+"x」，"+(a-b)+" = "+(q-p)+"x，x = "+x+"。",{u:" 週後",ex:[Math.round((a-b)/q)]})}
+function sE_profit(){var pr_=[[50,8],[50,9],[40,9],[30,8]][R(0,3)],k=R(2,9),x=100*k,per=(100+pr_[0])*pr_[1]/10,P=k*per-x,g=Math.round((per-100))/100;num("某商品先加價 "+pr_[0]+"% 作為定價，再打 "+pr_[1]+" 折賣出，每件賺 "+P+" 元，這項商品的成本是多少元？",x,"設成本 x 元，定價是 x × "+((100+pr_[0])/100)+"，售價再乘 "+(pr_[1]/10)+"，利潤 =「售價 − 成本」：x × "+(per/100)+" − x = "+P+"，"+g+"x = "+P+"，x = "+x+"。",{u:" 元",ex:[Math.round(P*100/pr_[0])]})}
+/* 路程、幾何 */
+function sF_meet(){var p=R(40,70),q=R(30,60),x=R(2,6),D_=(p+q)*x;num("甲、乙兩地相距 "+D_+" 公里，甲車每小時行 "+p+" 公里，乙車每小時行 "+q+" 公里，兩車同時從兩地出發、相向而行，幾小時後相遇？",x,"設 x 小時後相遇：「"+p+"x + "+q+"x = "+D_+"」，"+(p+q)+"x = "+D_+"，x = "+x+"。",{u:" 小時",ex:[Math.round(D_/Math.max(p,q))]})}
+function sF_chase(){var p,g,t_,x,q,n_=0;do{p=R(4,8);g=R(2,4);t_=R(1,3);n_++}while((p*t_)%g&&n_<80);if((p*t_)%g){p=6;g=3;t_=2}x=p*t_/g;q=p+g;num("哥哥以每小時 "+p+" 公里的速率先出發，"+t_+" 小時後弟弟以每小時 "+q+" 公里的速率從同一地點出發追趕。弟弟出發後幾小時追上哥哥？",x,"設弟弟 x 小時後追上，此時哥哥走了 (x + "+t_+") 小時：「"+p+"(x + "+t_+") = "+q+"x」，"+p+"x + "+p*t_+" = "+q+"x，"+p*t_+" = "+g+"x，x = "+x+"。",{u:" 小時",ex:[p*t_,x+t_]})}
+function sF_round(){var pr_=[[3,6],[4,6],[5,10],[10,15],[20,30],[6,12]][R(0,5)],v1=pr_[0],v2=pr_[1],L=lcm(v1,v2),d=L*R(1,4),T=d/v1+d/v2;num("小明從家出發到公園，去程每小時行 "+v1+" 公里，回程每小時行 "+v2+" 公里，來回共用了 "+T+" 小時，家到公園有幾公里？",d,"設距離 x 公里：「x/"+v1+" + x/"+v2+" = "+T+"」，同乘 "+L+"："+(L/v1)+"x + "+(L/v2)+"x = "+L*T+"，"+(L/v1+L/v2)+"x = "+L*T+"，x = "+d+"。",{u:" 公里",ex:[Math.round(T*(v1+v2)/2)]})}
+function sF_boat(){var c=[[2,3,[2,4,6]],[3,5,[1,2,3]]][R(0,1)],t1=c[0],t2=c[1],k=c[2][R(0,2)],b=t1==2?5*k/2:4*k,x=t1==2?k/2:k;num("船在靜水中每小時行 "+b+" 公里。甲、乙兩港之間，這艘船順流需 "+t1+" 小時，逆流需 "+t2+" 小時，水流速度是每小時幾公里？",x,"設水流速度是每小時 x 公里，兩港距離相同：「("+b+" + x)×"+t1+" = ("+b+" − x)×"+t2+"」，"+b*t1+" + "+t1+"x = "+b*t2+" − "+t2+"x，"+(t1+t2)+"x = "+b*(t2-t1)+"，x = "+x+"。",{u:" 公里",ex:[b,b-x]})}
+function sF_rect(){var x=R(4,12),d=R(2,8),k=R(2,4);
+if(R(0,1))num("長方形的長比寬多 "+d+" 公分，周長是 "+(4*x+2*d)+" 公分，寬是幾公分？",x,"設寬 x 公分：「2[x + (x + "+d+")] = "+(4*x+2*d)+"」，4x + "+2*d+" = "+(4*x+2*d)+"，x = "+x+"。",{u:" 公分",ex:[x+d]});
+else num("長方形的長是寬的 "+k+" 倍，周長是 "+2*(k+1)*x+" 公分，寬是幾公分？",x,"設寬 x 公分：「2(x + "+k+"x) = "+2*(k+1)*x+"」，"+2*(k+1)+"x = "+2*(k+1)*x+"，x = "+x+"。",{u:" 公分",ex:[k*x]})}
+function sF_tri(){var x,d,P,a,b;
+if(R(0,1)){x=R(10,25);d=R(2,8);P=3*x-d;num("等腰三角形的底邊比腰長少 "+d+" 公分，周長是 "+P+" 公分，腰長是幾公分？",x,"設腰長 x 公分：「x + x + (x − "+d+") = "+P+"」，3x − "+d+" = "+P+"，x = "+x+"。",{u:" 公分",ex:[x-d]})}
+else{x=R(46,60);a=R(5,20);b=4*x+a-180;num("三角形的三個內角分別是 x°、(x + "+a+")°、(2x − "+b+")°，x 是多少度？",x,"內角和是 180°：「x + (x + "+a+") + (2x − "+b+") = 180」，4x + "+a+" − "+b+" = 180，4x = "+(180-a+b)+"，x = "+x+"。",{u:"°"})}}
+function q8(){pick("q8",[q8a,sF_meet,sD_consec,sE_two,sD_extra,sE_disc,sF_rect,sD_age1])}
+/* 第二階段 */
+function sA_ax(){pick("sAax",[axA,axB,axC])}
+function sA_list(){var p,b,c,m,n;
+if(R(0,1)){m=R(3,6);n=R(1,m-1);b=R(2,9);c=R(2,9);Q("某數 x 的 "+m+" 倍加 "+b+"，等於 x 的 "+n+" 倍減 "+c+"，哪一個方程式正確？",t(m,b)+" = "+t(n,-c),[t(m,-b)+" = "+t(n,c),t(m,b)+" = "+t(n,c),t(n,b)+" = "+t(m,-c)],"「加 "+b+"」寫成 + "+b+"，「減 "+c+"」寫成 − "+c+"，兩邊分別是 x 的 "+m+" 倍與 "+n+" 倍。")}
+else{p=R(3,6);b=R(3,9);c=R(3,9);Q("老師把筆記本發給 x 位學生，每人 "+p+" 本會多 "+b+" 本，每人 "+(p+1)+" 本會少 "+c+" 本，哪一個方程式正確？",t(p,b)+" = "+t(p+1,-c),[t(p,-b)+" = "+t(p+1,c),t(p,b)+" = "+t(p+1,c),t(p+1,b)+" = "+t(p,-c)],"筆記本總數不變：每人 "+p+" 本時是 "+p+"x + "+b+"，每人 "+(p+1)+" 本時是 "+(p+1)+"x − "+c+"，兩者相等。")}}
+function sA_root(){var k=nz(-5,6),a=R(2,5),b=nz(-8,8),c=a*k+b;Q("下列哪一個方程式的解是 x = "+s(k)+"？",t(a,b)+" = "+s(c),[t(a+1,b)+" = "+s(c),t(a,-b)+" = "+s(c),t(a,b)+" = "+s(c+a)],"代入 x = "+s(k)+"：左邊 "+a+"×"+pr(k)+" + "+pr(b)+" = "+s(c)+"，只有第一個式子左右相等。")}
+function sA_equiv(){var a=R(2,4),x=R(2,8),b=R(1,9),d=a*x+b,k=R(1,6);Q("下列哪一個方程式的解與 "+a+"x + "+b+" = "+d+" 的解相同？","x + "+k+" = "+(x+k),["x + "+k+" = "+(x+k+1),"x − "+k+" = "+(x+k),a+"x = "+(d+b)],"原方程式的解是 x = "+x+"。第一個選項代入 x = "+x+"：左右都是 "+(x+k)+"，其他選項的解都不是 "+x+"。")}
+function sB_par(){var x=nz(-5,7),a=R(2,5),b=nz(-6,6),c=R(1,a-1),d=a*(x+b)-c*x,A=a-c,B=d-a*b;num("解方程式 "+a+"("+t(1,b)+") = "+t(c,d)+"，x = ？",x,"去括號："+t(a,a*b)+" = "+t(c,d)+"，移項合併："+t(A,0)+" = "+s(B)+"，所以 x = "+s(x)+"。",{neg:true,pre:"x = ",ex:[-x]})}
+function sB_eval(){var e=gen(R(3,4)),k=nz(-3,4),j=nz(-6,6),v=k*e.x+j;Q("若 x 滿足方程式 "+eqs(e)+"，則 "+t(k,j)+" 的值是多少？",s(v),[s(k*(e.x+1)+j),s(k*(e.x-1)+j),s(e.x),s(-v),s(v+k),s(v+1),s(v-1),s(v+2*k)],"先解方程式得 x = "+s(e.x)+"，再代入："+pr(k)+"×"+pr(e.x)+" + "+pr(j)+" = "+s(v)+"。")}
+function sB_same(){var x0=R(2,6),p=R(2,4),q=R(1,6),r=p*x0+q,m=R(2,5),n=R(1,m*x0-1),a=m*x0-n;num("若方程式 "+p+"x + "+q+" = "+r+" 與 "+m+"x − a = "+n+" 的解相同，則 a = ？",a,"第一個方程式的解是 x = "+x0+"；代入第二個方程式："+m+"×"+x0+" − a = "+n+"，所以 a = "+a+"。",{pre:"a = ",ex:[m*x0+n,x0,n]})}
+var SG=[[sA_list,sA_root,sA_const,sA_equiv,sA_ax,linearPick],[function(){q4L(R(3,5))},sB_par,sB_error,sB_neg,sB_eval,sB_same],[sC_frac1,sC_frac2,sC_dec,sC_fraccoef,sC_mixed,sC_first],[sD_age1,sD_age2,sD_sum,sD_consec,sD_digit,sD_extra],[sE_disc,sE_markup,sE_plan,sE_two,sE_save,sE_profit],[sF_meet,sF_chase,sF_round,sF_boat,sF_rect,sF_tri]];
+var S2N=[["📝","列式與解的意義"],["🧮","解方程式與找錯"],["➗","分數與小數"],["👪","年齡與數字"],["🏷️","價錢、折扣與方案"],["🚗","路程與幾何"],["🏆","綜合模擬考"]];
+var SKINS=[{n:"薄荷貓",need:2,p:{b:"#7fd6c2",l:"#c9f5ea",d:"#4fb39d",o:"#2c7f6e",v:"#effffa",e:"#ff8fb5",ed:"#c2447a"}},{n:"櫻花貓",need:4,p:{b:"#f7b6cf",l:"#ffe3ee",d:"#e888ad",o:"#b25b7e",v:"#fff0f6",e:"#7a5cd6",ed:"#43309a"}},{n:"星空貓",need:7,p:{b:"#5a5fd1",l:"#8f94f0",d:"#343a9e",o:"#20246b",v:"#8d92e8",e:"#ffe066",ed:"#c9a31a"}},{n:"金色貓",need:11,p:{b:"#f7d046",l:"#fff0a0",d:"#e0a614",o:"#a8740a",v:"#fff6cc",e:"#3a8de0",ed:"#1c4f93"}},{n:"紫晶貓",need:16,p:{b:"#b99cf0",l:"#e6d9ff",d:"#8a68d0",o:"#5a3d99",v:"#f3ecff",e:"#3fc5a5",ed:"#1b7a63"}}];
+var SKIN=-1;
+function p1done(){for(var i=0;i<8;i++)if(D.u[i]<GU[i])return false;return true}
+function chk(){return D.ck.indexOf(today())>=0}
+function checkin(){if(chk())return "";D.ck.push(today());var y=new Date();y.setDate(y.getDate()-1);if(D.last!==today()){D.streak=(D.last===y.toLocaleDateString("sv"))?D.streak+1:1;D.last=today()}D.coins+=10;var m="📅 今天打卡完成！獲得 10 🪙，可以去「寵物」頁餵貓咪了。";SKINS.forEach(function(k,i){if(D.ck.length==k.need){D.pet.skin=i;m+="\n🎉 累積打卡 "+k.need+" 天，解鎖新樣貌「"+k.n+"」，已經幫貓咪換上！"}});return m}
+function rw(c){return ST?rewardS(c):reward(c)}
+function rewardS(c){ST.n++;if(!tries)ST.ok++;D.coins+=c;D.solved++;save();top2();pbub(PL[R(0,PL.length-1)]);return "獲得 "+c+" 🪙（第 "+ST.n+" / 6 題）"}
+function goS(i){cu=0;ST={i:i,n:0,ok:0,done:false,f:i==6?SG.map(function(a){return a[R(0,5)]}):sh(SG[i].slice())};$("map").classList.add("hide");$("map2").classList.add("hide");$("sess").classList.remove("hide");pbub("今天也一起加油喵～");next()}
+function stq(){tries=0;$("ut").textContent="第二階段・"+S2N[ST.i][1]+"（第 "+(ST.n+1)+" / 6 題）";ST.f[ST.n]()}
+function finishS(){var i=ST.i,first=!D.s2[i],bonus=first?5:0,ck;if(first)D.s2[i]=today();D.coins+=bonus;ck=checkin();save();top2();
+$("opts").innerHTML="";$("ans2").classList.add("hide");$("qt").textContent="🎉 今日挑戰完成！";
+$("fb").innerHTML="<b>第一次就答對 "+ST.ok+" / 6 題</b>"+(bonus?"<br>🪙 第一次通關這個主題，再得 5 🪙":"")+(ck?"<br>"+ck.replace(/\n/g,"<br>"):"<br>（今天已經打卡過了）")+(i<6&&first?"<br>明天會解鎖下一個主題。":"");
+ST.done=true;$("nxw").classList.remove("hide");$("nxu").style.display="none";$("nx").textContent="回地圖";pbub("今天辛苦了，喵～")}
+function map2(){var ok=p1done(),h="",n=D.ck.length;
+$("m2t").innerHTML=ok?("每天挑戰 1 個主題，6 題答完就是今天的打卡。累計打卡 <b>"+n+"</b> 天。"+(chk()?"<br>✅ 今天已經打卡，可以去「寵物」頁餵貓咪了！":"<br>今天還沒打卡，完成一個主題就能餵貓咪、累積新樣貌。")):"先完成第一階段第 1～8 關就會解鎖。每天挑戰一個主題，6 題打卡後才能餵貓咪、解鎖新樣貌。";
+S2N.forEach(function(u,i){var done=!!D.s2[i],prev=i==0||(D.s2[i-1]&&D.s2[i-1]<today()),av=ok&&(done||prev),lab;
+if(!ok)lab="🔒";else if(done)lab="✅ 可重練";else if(prev)lab="▶ 今日挑戰";else lab=(i>0&&D.s2[i-1]===today())?"🔒 明天解鎖":"🔒 先完成前一個";
+h+='<button class="unit" data-i="'+i+'"'+(av?"":" disabled")+'><span class="ic">'+(av?u[0]:"🔒")+'</span><span style="flex:1"><b>主題 '+(i+1)+'・'+u[1]+'</b><div class="mu">6 題</div></span><span class="mu">'+lab+'</span></button>'});
+$("units2").innerHTML=h}
+$("units2").onclick=function(e){var b=e.target.closest("button");if(b&&!b.disabled)goS(+b.dataset.i)};
+function skinUI(){var P=D.pet,n=D.ck.length,h='<button data-i="-1" class="'+(P.skin<0?"worn1":"")+'"><span style="display:block;width:64px;margin:0 auto">'+(SKIN=-1,catSVG(P.sp,3,[],0))+'</span>原本的樣子</button>';
+SKINS.forEach(function(k,i){var ok=n>=k.need;SKIN=i;var v=catSVG(P.sp,3,[],0);h+='<button data-i="'+i+'" class="'+(P.skin==i?"worn1":"")+'"'+(ok?"":' disabled style="opacity:.5"')+'><span style="display:block;width:64px;margin:0 auto;'+(ok?"":"filter:grayscale(1)")+'">'+v+'</span>'+k.n+'<br>'+(ok?(P.skin==i?"穿著中":"已解鎖"):"再打卡 "+(k.need-n)+" 天")+'</button>'});
+SKIN=P.skin;$("skins").innerHTML=h}
+$("skins").onclick=function(e){var b=e.target.closest("button");if(!b||b.disabled)return;D.pet.skin=+b.dataset.i;save();top2()};
+/* ---- 寵物與分頁 ---- */
+function petUI(){var z=STAGES[0],nx=null;for(var i=0;i<STAGES.length;i++)if(D.solved>=STAGES[i][0]){z=STAGES[i];nx=STAGES[i+1]}
+careUI();drawCat();
+$("petT").textContent=D.pet.name+"："+z[2]+"（已解 "+D.solved+" 題"+(nx?"，再解 "+(nx[0]-D.solved)+" 題進化":"，已是最終型態")+"）";
+$("petBar").style.width=(nx?(D.solved-z[0])/(nx[0]-z[0])*100:100)+"%";
+var h="";ITEMS.forEach(function(it,i){var own=D.own.indexOf(it[0])>=0,w=D.worn.indexOf(it[0])>=0;
+h+='<button data-i="'+i+'" class="'+(w?"worn1":"")+'"><span>'+it[0]+'</span>'+it[1]+'<br>'+(own?(w?"穿著中":"已擁有"):it[2]+" 🪙")+'</button>'});
+$("shop").innerHTML=h}
+$("shop").onclick=function(e){var b=e.target.closest("button");if(!b)return;var it=ITEMS[+b.dataset.i];
+if(D.own.indexOf(it[0])<0){if(D.coins<it[2]){$("petT").textContent="金幣不夠，多解幾題再來吧！";return}D.coins-=it[2];D.own.push(it[0]);wear(it[0])}
+else{var k=D.worn.indexOf(it[0]);if(k>=0)D.worn.splice(k,1);else wear(it[0])}
+save();top2()};
+$("nav").onclick=function(e){var b=e.target.closest("button");if(!b)return;[].forEach.call($("nav").children,function(x){x.classList.toggle("on",x==b)});
+["adv","pet","how"].forEach(function(id){$(id).classList.toggle("hide",id!=b.dataset.t)})};
+top2();
+</script>
+</body>
+</html>
