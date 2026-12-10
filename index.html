@@ -92,12 +92,12 @@ input.ans{width:100%;padding:12px;font-size:22px;border-radius:12px;border:2px s
 @keyframes pawp{0%,82%{transform:none}87%{transform:translate(14px,6px) rotate(-18deg)}91%{transform:translate(6px,2px)}95%,100%{transform:none}}
 @keyframes wob{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
 @media (prefers-reduced-motion:reduce){.bob,.tail,.blink,.bell,.pulse,.yarn,.play,.wob,.stage.hop svg{animation:none!important}}
-#qt{white-space:pre-line}</style>
+#qt{white-space:pre-line}.wbi{border:1px solid var(--ln);border-radius:12px;padding:8px 12px;margin-bottom:8px;background:var(--bg)}.wbi summary{cursor:pointer;font-weight:700}.wbq{white-space:pre-line;margin:8px 0;font-weight:700}.wbi .btn{margin-top:8px;width:100%}</style>
 </head>
 <body>
 <main>
 <div class="top"><h1>⚖️ 天平魔法師</h1><span class="chip" id="coins">🪙 0</span><span class="chip" id="streak">🔥 0 天</span></div>
-<nav id="nav"><button class="on" data-t="adv">冒險</button><button data-t="pet">寵物</button><button data-t="how">魔法書</button></nav>
+<nav id="nav"><button class="on" data-t="adv">冒險</button><button data-t="pet">寵物</button><button data-t="wb">錯題本</button><button data-t="how">魔法書</button></nav>
 
 <section id="adv">
 <div class="card"><div class="mu" id="goalTxt"></div><div class="bar"><i id="goalBar"></i></div></div>
@@ -133,6 +133,8 @@ input.ans{width:100%;padding:12px;font-size:22px;border-radius:12px;border:2px s
 <div class="card"><h2>🛍️ 商店</h2><div class="mu">用解題賺到的金幣買裝飾，點一下可以穿上或脫下。</div><div class="shop" id="shop" style="margin-top:10px"></div></div>
 </section>
 
+<section id="wb" class="hide"><div class="card"><h2>📒 錯題本</h2><div class="mu" id="wbT"></div><button class="go" id="wbGo" style="margin-top:10px">▶ 練習錯題（最多 6 題）</button></div><div class="card"><div id="wbL"></div></div></section>
+
 <section id="how" class="hide">
 <div class="card"><h2>📖 魔法書</h2>
 <p><b>① 列式：</b>先圈出「未知數」和「關鍵字」。比…小 → 減；打八折 → ×0.8；多少倍 → 乘。</p>
@@ -152,9 +154,9 @@ var $=function(i){return document.getElementById(i)};
 var ITEMS=[["🔔","小鈴鐺",8],["🧶","毛線球",12],["🎩","魔法帽",10],["🕶️","酷墨鏡",15],["🎀","蝴蝶結",20],["🧣","圍巾",25],["👑","皇冠",40],["🌟","星星光環",60]];
 var STAGES=[[0,"🥚","還是一顆蛋"],[5,"🐣","變成小奶貓了！"],[15,"🐥","長成活潑的小貓"],[30,"🦊","成為優雅的大貓咪"],[60,"🐲","貓貓之王！"]];
 var UN=[["✏️","文字列式"],["🔍","代入檢驗"],["⚖️","等量公理活用"],["🧙","用等量公理解方程式"],["🚀","移項法"],["➗","分數型方程式"],["🧩","特殊型態方程式"],["📚","生活應用題"],["🏋️","暖身：正負數、分數、小數"]],GU=[6,6,6,5,5,6,6,5,10];
-var D={coins:0,solved:0,streak:0,last:"",day:"",today:0,own:[],worn:[],u:[0,0,0,0,0],s2:[],ck:[],pet:{sp:-1,name:'咪咪',fed:0,fd:'',love:0}};
+var D={coins:0,solved:0,streak:0,last:"",day:"",today:0,own:[],worn:[],u:[0,0,0,0,0],s2:[],ck:[],wb:[],pet:{sp:-1,name:'咪咪',fed:0,fd:'',love:0}};
 try{var raw=localStorage.getItem("balmage");if(raw)D=Object.assign(D,JSON.parse(raw))}catch(e){}
-if(!D.u)D.u=[];while(D.u.length<9)D.u.push(0);if(!D.s2)D.s2=[];if(!D.ck)D.ck=[];if(D.pet.skin===undefined)D.pet.skin=-1;
+if(!D.u)D.u=[];while(D.u.length<9)D.u.push(0);if(!D.s2)D.s2=[];if(!D.ck)D.ck=[];if(!D.wb)D.wb=[];if(D.pet.skin===undefined)D.pet.skin=-1;
 function save(){try{localStorage.setItem("balmage",JSON.stringify(D))}catch(e){}}
 function today(){return new Date().toLocaleDateString("sv")}
 if(D.day!==today()){D.day=today();D.today=0;save()}
@@ -190,30 +192,30 @@ function map(){var h="";UN.forEach(function(u,i){var ok=open_(i),p=Math.min(100,
 h+='<button class="unit" data-i="'+i+'"'+(ok?"":" disabled")+'><span class="ic">'+(ok?u[0]:"🔒")+'</span><span style="flex:1"><b>'+(i==8?"加練":"第 "+(i+1)+" 關")+'・'+u[1]+'</b><div class="bar"><i style="width:'+p+'%"></i></div></span><span class="mu">'+(D.u[i]>=GU[i]?"✅":Math.min(D.u[i],GU[i])+"/"+GU[i])+'</span></button>'});
 $("units").innerHTML=h}
 $("units").onclick=function(e){var b=e.target.closest("button");if(b&&!b.disabled)go(+b.dataset.i)};
-$("back").onclick=function(){ST=null;$("sess").classList.add("hide");$("map").classList.remove("hide");$("map2").classList.remove("hide");top2()};
+$("back").onclick=function(){ST=null;WBM=null;$("sess").classList.add("hide");$("map").classList.remove("hide");$("map2").classList.remove("hide");top2()};
 function top2(){$("coins").textContent="🪙 "+D.coins;$("streak").textContent="🔥 "+D.streak+" 天";
 if(p1done()){$("goalTxt").textContent=chk()?"📅 今天已打卡 ✅　可以餵貓咪了（累計 "+D.ck.length+" 天）":"📅 今天還沒打卡：完成一個第二階段主題（6 題）";$("goalBar").style.width=chk()?"100%":"0%"}else{$("goalTxt").textContent="今日任務：完成 "+Math.min(D.today,GOAL)+" / "+GOAL+" 題"+(D.today>=GOAL?"（已達成 🎉）":"");
-$("goalBar").style.width=Math.min(100,D.today/GOAL*100)+"%"}map();map2();petUI()}
+$("goalBar").style.width=Math.min(100,D.today/GOAL*100)+"%"}map();map2();petUI();wbUI()}
 function reward(coin){var was=D.u[cu]>=GU[cu];D.coins+=coin;D.solved++;D.today++;D.u[cu]++;var m="獲得 "+coin+" 🪙";
 if(!was&&D.u[cu]>=GU[cu])m+="　🎉 本關通關"+(cu<7?"，下一關解鎖！":cu==7?"，🎉 第一階段完成！可以繼續練習，或進入第二階段每日鞏固。":"，暖身達標！");
 if(D.today==GOAL){D.coins+=20;m+="　🎁 今日任務完成，再得 20 🪙！";
 if(D.last!==today()){var y=new Date();y.setDate(y.getDate()-1);D.streak=(D.last===y.toLocaleDateString("sv"))?D.streak+1:1;D.last=today()}}
 pbub(PL[R(0,PL.length-1)]);save();top2();return m}
 function show(p){["pMcq","pBal","pMove"].forEach(function(id){$(id).classList.toggle("hide",id!=p)});$("nxw").classList.add("hide");$("fb").innerHTML=""}
-function go(i){ST=null;cu=i;pbub("喵～我陪你一起解題！");$("map").classList.add("hide");$("map2").classList.add("hide");$("sess").classList.remove("hide");$("ut").textContent=(i==8?"加練":"第 "+(i+1)+" 關")+"・"+UN[i][1];next()}
-function next(){tries=0;if(ST){stq();return}[q1,q2,q3,q4,q5,q6,q7,q8,q9][cu]()}
-$("nx").onclick=function(){if(ST&&ST.done){$("back").onclick();return}if(ST&&ST.n>=6)finishS();else next()};
-function showNx(){$("nxw").classList.remove("hide");var a=$("nx"),b=$("nxu");if(ST){a.textContent=ST.n>=6?"🎉 完成今日挑戰":"下一題 ▶";b.style.display="none";return}a.textContent="繼續練習下一題 ▶";b.style.display=(cu<=7&&D.u[cu]>=GU[cu])?"block":"none";b.textContent=cu==7?"🚀 進入第二階段 ▶":"🔓 進入下一關 ▶"}
+function go(i){ST=null;WBM=null;cu=i;pbub("喵～我陪你一起解題！");$("map").classList.add("hide");$("map2").classList.add("hide");$("sess").classList.remove("hide");$("ut").textContent=(i==8?"加練":"第 "+(i+1)+" 關")+"・"+UN[i][1];next()}
+function next(){tries=0;if(WBM){wbq();return}if(ST){stq();return}[q1,q2,q3,q4,q5,q6,q7,q8,q9][cu]()}
+$("nx").onclick=function(){if(WBM){if(WBM.done){$("back").onclick();return}if(WBM.n>=WBM.list.length)finishW();else next();return}if(ST&&ST.done){$("back").onclick();return}if(ST&&ST.n>=6)finishS();else next()};
+function showNx(){$("nxw").classList.remove("hide");var a=$("nx"),b=$("nxu");if(WBM){a.textContent=WBM.n>=WBM.list.length?"完成錯題練習":"下一題 ▶";b.style.display="none";return}if(ST){a.textContent=ST.n>=6?"🎉 完成今日挑戰":"下一題 ▶";b.style.display="none";return}a.textContent="繼續練習下一題 ▶";b.style.display=(cu<=7&&D.u[cu]>=GU[cu])?"block":"none";b.textContent=cu==7?"🚀 進入第二階段 ▶":"🔓 進入下一關 ▶"}
 $("nxu").onclick=function(){if(cu==7){$("back").onclick();return}go(cu+1)};
 function fin(msg,exp){$("fb").innerHTML="<b style='color:var(--ok)'>✅ 答對了！</b> "+exp+"<br>"+msg;showNx()}
 /* ---- 選擇題共用 ---- */
 function mcq(q,c,ws,exp,th){show("pMcq");$("ans2").classList.add("hide");var seen={},o=[c];seen[c]=1;ws.forEach(function(w){if(!seen[w]){seen[w]=1;o.push(w)}});
 var pt=function(z,d){return z.replace(/\d+/,function(m){return +m+d})},f=/^x = /.test(c)?["x = "+R(2,9),"x = "+(-R(1,9)),"x = 0"]:[pt(c,1),pt(c,-1),pt(c,2),pt(c,3)],k=0;while(o.length<4&&k<f.length){if(!seen[f[k]]){seen[f[k]]=1;o.push(f[k])}k++}
-o=sh(o).slice(0,4);if(o.indexOf(c)<0)o[0]=c;cur={c:c,exp:exp,th:th};
+o=sh(o).slice(0,4);if(o.indexOf(c)<0)o[0]=c;cur={c:c,exp:exp,th:th,o:o.slice()};
 $("qt").textContent=q;$("opts").innerHTML=o.map(function(x,i){return '<button class="opt" data-v="'+x.replace(/"/g,"&quot;")+'">'+x+'</button>'}).join("")}
 $("opts").onclick=function(e){var b=e.target.closest("button");if(!b||b.disabled||!$("nxw").classList.contains("hide"))return;
 if(b.dataset.v==cur.c){b.classList.add("good");[].forEach.call($("opts").children,function(x){x.disabled=true});if(cur.th){var th=cur.th,pv=cur.exp;mcq("整理後：「"+th.eq2+"」，x 是多少？","x = "+s(th.x),wsx(th.x),th.exp2);$("fb").innerHTML="<b style='color:var(--ok)'>✅ 選對了！</b> "+pv}else fin(rw(tries?1:3),cur.exp)}
-else{tries++;b.classList.add("bad");b.disabled=true;$("fb").textContent="❌ 還不對，再讀一次題目，想想每個字代表什麼運算。"}};
+else{tries++;if(!cur.rec){cur.rec=1;addWB()}b.classList.add("bad");b.disabled=true;$("fb").textContent="❌ 還不對，再讀一次題目，想想每個字代表什麼運算。"}};
 /* ---- 第1關 列式 ---- */
 function q1a(){var v=["x","y","a"][R(0,2)],k=pk("q1a",5),m,b,c,d;
 if(k==0){m=[2,3,4,5][R(0,3)];b=R(2,9);c=nz(-9,9);
@@ -490,9 +492,9 @@ var SKIN=-1;
 function p1done(){for(var i=0;i<8;i++)if(D.u[i]<GU[i])return false;return true}
 function chk(){return D.ck.indexOf(today())>=0}
 function checkin(){if(chk())return "";D.ck.push(today());var y=new Date();y.setDate(y.getDate()-1);if(D.last!==today()){D.streak=(D.last===y.toLocaleDateString("sv"))?D.streak+1:1;D.last=today()}D.coins+=10;var m="📅 今天打卡完成！獲得 10 🪙，可以去「寵物」頁餵貓咪了。";SKINS.forEach(function(k,i){if(D.ck.length==k.need){D.pet.skin=i;m+="\n🎉 累積打卡 "+k.need+" 天，解鎖新樣貌「"+k.n+"」，已經幫貓咪換上！"}});return m}
-function rw(c){return ST?rewardS(c):reward(c)}
+function rw(c){return WBM?rewardW(Math.min(c,2)):ST?rewardS(c):reward(c)}
 function rewardS(c){ST.n++;if(!tries)ST.ok++;D.coins+=c;D.solved++;save();top2();pbub(PL[R(0,PL.length-1)]);return "獲得 "+c+" 🪙（第 "+ST.n+" / 6 題）"}
-function goS(i){cu=0;ST={i:i,n:0,ok:0,done:false,f:i==6?SG.map(function(a){return a[R(0,5)]}):sh(SG[i].slice())};$("map").classList.add("hide");$("map2").classList.add("hide");$("sess").classList.remove("hide");pbub("今天也一起加油喵～");next()}
+function goS(i){WBM=null;cu=0;ST={i:i,n:0,ok:0,done:false,f:i==6?SG.map(function(a){return a[R(0,5)]}):sh(SG[i].slice())};$("map").classList.add("hide");$("map2").classList.add("hide");$("sess").classList.remove("hide");pbub("今天也一起加油喵～");next()}
 function stq(){tries=0;$("ut").textContent="第二階段・"+S2N[ST.i][1]+"（第 "+(ST.n+1)+" / 6 題）";ST.f[ST.n]()}
 function finishS(){var i=ST.i,first=!D.s2[i],bonus=first?5:0,ck;if(first)D.s2[i]=today();D.coins+=bonus;ck=checkin();save();top2();
 $("opts").innerHTML="";$("ans2").classList.add("hide");$("qt").textContent="🎉 今日挑戰完成！";
@@ -509,6 +511,24 @@ function skinUI(){var P=D.pet,n=D.ck.length,h='<button data-i="-1" class="'+(P.s
 SKINS.forEach(function(k,i){var ok=n>=k.need;SKIN=i;var v=catSVG(P.sp,3,[],0);h+='<button data-i="'+i+'" class="'+(P.skin==i?"worn1":"")+'"'+(ok?"":' disabled style="opacity:.5"')+'><span style="display:block;width:64px;margin:0 auto;'+(ok?"":"filter:grayscale(1)")+'">'+v+'</span>'+k.n+'<br>'+(ok?(P.skin==i?"穿著中":"已解鎖"):"再打卡 "+(k.need-n)+" 天")+'</button>'});
 SKIN=P.skin;$("skins").innerHTML=h}
 $("skins").onclick=function(e){var b=e.target.closest("button");if(!b||b.disabled)return;D.pet.skin=+b.dataset.i;save();top2()};
+/* ---- 錯題本 ---- */
+var WBM=null;
+function esc(z){return String(z).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function wk(q){return q.replace(/^【仿[^】]*】/,"")}
+function addWB(){if(WBM)return;var q=$("qt").textContent,k=wk(q),i;for(i=0;i<D.wb.length;i++)if(wk(D.wb[i].q)==k){D.wb[i].ok=0;D.wb[i].d=today();save();return}
+D.wb.push({q:q,c:cur.c,exp:cur.exp,o:cur.o,src:ST?"第二階段・"+S2N[ST.i][1]:(cu==8?"加練":"第 "+(cu+1)+" 關"),d:today(),ok:0});if(D.wb.length>80)D.wb.shift();save()}
+function tab(id){[].forEach.call($("nav").children,function(x){x.classList.toggle("on",x.dataset.t==id)});["adv","pet","wb","how"].forEach(function(z){$(z).classList.toggle("hide",z!=id)});if(id=="wb")wbUI()}
+function wbUI(){var n=D.wb.length,h="",bt=document.querySelector&&document.querySelector('#nav button[data-t="wb"]');if(bt)bt.textContent="錯題本"+(n?"（"+n+"）":"");
+$("wbT").innerHTML=n?"目前有 <b>"+n+"</b> 題。每題「連續兩次第一次就答對」就會畢業。":"還沒有錯題，繼續保持 🎉　答錯的題目會自動收進來。";$("wbGo").disabled=!n;
+D.wb.slice().reverse().slice(0,40).forEach(function(e){var idx=D.wb.indexOf(e),ti=wk(e.q).split("\n")[0];if(ti.length>38)ti=ti.slice(0,38)+"…";
+h+='<details class="wbi"><summary>'+esc(ti)+' <span class="mu">'+esc(e.src)+'</span></summary>'+(ti==e.q?'':'<div class="wbq">'+esc(e.q)+'</div>')+'<div style="margin-top:6px"><b>正確答案：</b>'+esc(e.c)+'</div><div class="mu" style="margin-top:4px">'+esc(e.exp)+'</div><button class="btn" data-i="'+idx+'">✓ 我已經會了，移除</button></details>'});
+$("wbL").innerHTML=h}
+function goWB(){if(!D.wb.length)return;ST=null;cu=0;var l=D.wb.slice().sort(function(a,b){return (a.ok||0)-(b.ok||0)||(a.d<b.d?-1:1)}).slice(0,6);WBM={n:0,good:0,list:sh(l),done:false,cur:null};tab("adv");$("map").classList.add("hide");$("map2").classList.add("hide");$("sess").classList.remove("hide");pbub("錯題練習也很棒，一起搞懂它！");next()}
+function wbq(){tries=0;var e=WBM.list[WBM.n];WBM.cur=e;$("ut").textContent="📒 錯題練習（第 "+(WBM.n+1)+" / "+WBM.list.length+" 題）";mcq(e.q,e.c,e.o.filter(function(z){return z!=e.c}),e.exp)}
+function rewardW(c){var e=WBM.cur,m="獲得 "+c+" 🪙（第 "+(WBM.n+1)+" / "+WBM.list.length+" 題）";WBM.n++;if(!tries){e.ok=(e.ok||0)+1;WBM.good++}else e.ok=0;
+if(e.ok>=2){D.wb.splice(D.wb.indexOf(e),1);m+="　🎉 連續答對，這題從錯題本畢業了！"}D.coins+=c;save();top2();return m}
+function finishW(){WBM.done=true;$("opts").innerHTML="";$("ans2").classList.add("hide");$("qt").textContent="📒 錯題練習完成！";$("fb").innerHTML="<b>第一次就答對 "+WBM.good+" / "+WBM.list.length+" 題</b><br>錯題本還剩 "+D.wb.length+" 題。每題連續兩次第一次就答對，就會畢業。";$("nxw").classList.remove("hide");$("nxu").style.display="none";$("nx").textContent="回地圖"}
+$("wbGo").onclick=goWB;$("wbL").onclick=function(e){var b=e.target.closest("button");if(!b)return;D.wb.splice(+b.dataset.i,1);save();wbUI()};
 /* ---- 寵物與分頁 ---- */
 function petUI(){var z=STAGES[0],nx=null;for(var i=0;i<STAGES.length;i++)if(D.solved>=STAGES[i][0]){z=STAGES[i];nx=STAGES[i+1]}
 careUI();drawCat();
@@ -521,8 +541,7 @@ $("shop").onclick=function(e){var b=e.target.closest("button");if(!b)return;var 
 if(D.own.indexOf(it[0])<0){if(D.coins<it[2]){$("petT").textContent="金幣不夠，多解幾題再來吧！";return}D.coins-=it[2];D.own.push(it[0]);wear(it[0])}
 else{var k=D.worn.indexOf(it[0]);if(k>=0)D.worn.splice(k,1);else wear(it[0])}
 save();top2()};
-$("nav").onclick=function(e){var b=e.target.closest("button");if(!b)return;[].forEach.call($("nav").children,function(x){x.classList.toggle("on",x==b)});
-["adv","pet","how"].forEach(function(id){$(id).classList.toggle("hide",id!=b.dataset.t)})};
+$("nav").onclick=function(e){var b=e.target.closest("button");if(!b)return;tab(b.dataset.t)};
 top2();
 </script>
 </body>
